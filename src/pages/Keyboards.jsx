@@ -18,7 +18,7 @@ export default function Keyboards() {
       <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {presets.map((p) => (
           <li key={p.id}>
-            <PresetCard preset={p} />
+            <PresetCard preset={p} headingLevel={2} />
           </li>
         ))}
       </ul>

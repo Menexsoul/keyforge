@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Route, Routes } from 'react-router'
 import SiteLayout from './components/layout/SiteLayout'
 import Home from './pages/Home'
@@ -7,8 +7,19 @@ import About from './pages/About'
 import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
 
-// Le configurateur embarque three.js (~1 Mo) : il n'est chargé qu'à l'ouverture de sa page.
-const Configurator = lazy(() => import('./pages/Configurator'))
+// Le configurateur embarque three.js (~1 Mo) : il n'est pas dans le bundle des pages vitrine.
+const loadConfigurator = () => import('./pages/Configurator')
+const Configurator = lazy(loadConfigurator)
+
+/** Une fois la page affichée et le navigateur au repos, on précharge le configurateur. */
+function usePrefetchConfigurator() {
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((cb) => setTimeout(cb, 2000))
+    const cancel = window.cancelIdleCallback ?? clearTimeout
+    const id = idle(() => loadConfigurator())
+    return () => cancel(id)
+  }, [])
+}
 
 function Loading() {
   return (
@@ -19,6 +30,7 @@ function Loading() {
 }
 
 export default function App() {
+  usePrefetchConfigurator()
   return (
     <Routes>
       <Route element={<SiteLayout />}>

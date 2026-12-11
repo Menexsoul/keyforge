@@ -7,10 +7,19 @@
     <meta name="description" content="KeyForge — concevez votre clavier mécanique sur mesure dans un configurateur 3D." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta name="theme-color" content="#0e0f11" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
+    <!-- Sur l'accueil, l'image principale est demandée tout de suite (avant le JavaScript) -->
+    <script>
+      if (location.pathname === '/') {
+        const l = document.createElement('link')
+        Object.assign(l, { rel: 'preload', as: 'image', href: '/images/hero-keyboard.webp', fetchPriority: 'high' })
+        document.head.appendChild(l)
+      }
+    </script>
     <title>KeyForge — Claviers mécaniques sur mesure</title>
   </head>
   <body>

@@ -14,6 +14,15 @@ function FitOnLayoutChange() {
   return null
 }
 
+/** En développement : expose le moteur de rendu pour mesurer (draw calls, triangles). */
+function DevStats() {
+  const gl = useThree((s) => s.gl)
+  useEffect(() => {
+    if (import.meta.env.DEV) window.__keyforgeGl = gl
+  }, [gl])
+  return null
+}
+
 /**
  * Marge de recadrage selon la forme de l'aperçu : serrée sur grand écran large,
  * plus lâche sur mobile (aperçu étroit) pour que le clavier ne soit pas rogné.
@@ -37,11 +46,14 @@ export default function Scene() {
   return (
     <Canvas
       shadows="percentage"
-      dpr={[1, 2]}
+      frameloop="demand" // une image n'est calculée que si quelque chose change
+      dpr={[1, 1.75]} // plafonné : au-delà, coût GPU élevé pour un gain invisible
       camera={{ position: [0, 13, 17], fov: 32 }}
       gl={{ antialias: true, alpha: true }}
-      aria-label="Aperçu 3D du clavier"
+      role="img"
+      aria-label="Aperçu 3D du clavier configuré. Faites glisser pour le tourner, molette ou pincement pour zoomer."
     >
+      <DevStats />
       <ambientLight intensity={0.25} />
       <directionalLight
         position={[6, 12, 6]}
