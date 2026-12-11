@@ -34,7 +34,7 @@
         Object.assign(l, {
           rel: 'preload',
           as: 'image',
-          href: '%BASE_URL%assets/imgs/hero-keyboard.webp',
+          href: document.documentElement.dataset.theme === 'light' ? '%BASE_URL%assets/imgs/hero-keyboard-light.webp' : '%BASE_URL%assets/imgs/hero-keyboard.webp',
           fetchPriority: 'high',
         })
         document.head.appendChild(l)

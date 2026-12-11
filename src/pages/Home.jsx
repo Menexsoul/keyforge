@@ -4,6 +4,7 @@ import catalog from '../data/catalog.json'
 import PresetCard from '../components/PresetCard'
 import { btnPrimary, btnSecondary } from '../lib/ui'
 import { usePageTitle } from '../lib/usePageTitle'
+import { useTheme } from '../store/useTheme'
 
 const STEPS = [
   {
@@ -28,6 +29,7 @@ const FACTS = [
 
 export default function Home() {
   usePageTitle(null)
+  const theme = useTheme((s) => s.theme) // image d'accueil assortie au thème
   return (
     <>
       {/* Accroche */}
@@ -50,9 +52,9 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <div className="overflow-hidden rounded-lg">
+        <div className="overflow-hidden rounded-lg mask-b-from-70%">
           <img
-            src={`${import.meta.env.BASE_URL}assets/imgs/hero-keyboard.webp`}
+            src={`${import.meta.env.BASE_URL}assets/imgs/${theme === 'light' ? 'hero-keyboard-light' : 'hero-keyboard'}.webp`}
             alt="Clavier KeyForge 75 % en aluminium, keycaps crème et anthracite, touches Échap et Entrée orange"
             width="1243"
             height="624"
