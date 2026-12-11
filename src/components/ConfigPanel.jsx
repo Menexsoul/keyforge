@@ -3,6 +3,7 @@ import layouts from '../data/layouts.json'
 import catalog from '../data/catalog.json'
 import { useConfig } from '../store/useConfig'
 import { computePrice, formatPrice } from '../lib/price'
+import { previewSwitch } from '../lib/switchSound'
 
 // Ordre explicite : JS trie les clés numériques ("60", "75", "100") avant "tkl".
 const FORMATS = ['60', '75', 'tkl', '100'].map((id) => layouts[id])
@@ -228,7 +229,10 @@ export default function ConfigPanel() {
           labelledBy="titre-switchs"
           options={catalog.switches}
           value={switchId}
-          onChange={config.setSwitch}
+          onChange={(id) => {
+            config.setSwitch(id)
+            if (config.soundOn) previewSwitch(id) // on entend le switch qu'on vient de choisir
+          }}
           columns={1}
           render={(s) => (
             <span className="flex gap-3">

@@ -7,6 +7,7 @@ import catalog from '../../data/catalog.json'
 import { useConfig } from '../../store/useConfig'
 import { buildKeys } from '../../lib/layoutKeys'
 import { buildCapsGeometry, buildLegendAtlas, buildLegendsGeometry, paintZones } from './keyboardMeshes'
+import { useKeyPresses } from './useKeyPresses'
 
 // Dimensions en unités de touche (1u = une touche standard ≈ 19 mm)
 const CASE_PADDING = 0.45
@@ -34,11 +35,12 @@ export default function Keyboard() {
   const invalidate = useThree((s) => s.invalidate)
 
   // Reconstruit seulement quand le format change.
-  const { width, depth, caps, legends, atlas } = useMemo(() => {
+  const { keys, width, depth, caps, legends, atlas } = useMemo(() => {
     const { keys, width, depth } = buildKeys(layouts[layoutId])
     const labels = [...new Set(keys.map((k) => k.label).filter(Boolean))]
     const atlas = buildLegendAtlas(labels, invalidate)
     return {
+      keys,
       width,
       depth,
       atlas,
@@ -46,6 +48,9 @@ export default function Keyboard() {
       legends: buildLegendsGeometry(keys, width, depth, atlas),
     }
   }, [layoutId, invalidate])
+
+  // Vrai clavier ou clic sur une keycap : la touche s'enfonce et le switch se fait entendre.
+  const onCapPointerDown = useKeyPresses({ keys, caps, legends, invalidate })
 
   // Libère la mémoire GPU de l'ancien format.
   useEffect(
@@ -85,7 +90,7 @@ export default function Keyboard() {
       </mesh>
 
       {/* Toutes les keycaps : un seul objet */}
-      <mesh geometry={caps} castShadow receiveShadow>
+      <mesh geometry={caps} castShadow receiveShadow onPointerDown={onCapPointerDown}>
         <meshStandardMaterial vertexColors roughness={keycapMaterial.roughness} metalness={0} />
       </mesh>
 

@@ -14,6 +14,7 @@ Projet fictif de site vitrine. Site 100 % front-end, sans back-end.
   - Boîtier en aluminium ou en polycarbonate, keycaps en PBT ou en ABS, chacun avec un rendu différent.
   - Couleurs par zone : alphas, modificateurs, accents.
   - Switchs linéaire, tactile ou clicky, avec leur fiche technique.
+  - **Son des switchs** : en tapant sur son vrai clavier (ou en cliquant une touche), la touche s'enfonce en 3D de la course réelle du switch et on entend son bruit. Bouton pour couper le son.
   - Prix calculé en direct, avec le détail.
   - Tourner et zoomer à la souris, au doigt ou avec des boutons.
 - **Vitrine** : accueil, modèles prêts à configurer, à propos, contact (formulaire simulé), déclaration d'accessibilité.
@@ -74,6 +75,7 @@ scripts/              copie de index.html en 404.html pour GitHub Pages
   - Toutes les keycaps sont fusionnées en un seul objet : 7 appels de dessin au lieu de plus de 300.
   - La scène n'est redessinée que lorsqu'elle change, donc 0 image par seconde au repos.
   - Le configurateur est chargé à la demande, ce qui garde les pages vitrine légères.
+- **Sons synthétisés.** Le bruit de chaque switch est fabriqué en direct par la Web Audio API (bruit filtré + résonance), sans fichier audio : rien à télécharger, aucune licence. La touche physique est reconnue par son emplacement (`KeyboardEvent.code`), donc ça marche avec un clavier AZERTY comme QWERTY.
 - **Accessibilité.**
   - Les options sont de vrais boutons radio, utilisables au clavier.
   - Des boutons remplacent le glisser pour tourner et zoomer la 3D.

@@ -15,12 +15,14 @@ export const useConfig = create((set) => ({
     accent: '#ff5a1f',
   },
   switchId: 'anvil',
+  soundOn: true, // son des switchs (bouton dans l'aperçu 3D)
 
   setLayout: (layoutId) => set({ layoutId }),
   setCaseMaterial: (caseMaterial) => set({ caseMaterial }),
   setCaseColor: (caseColor) => set({ caseColor }),
   setKeycapMaterial: (keycapMaterial) => set({ keycapMaterial }),
   setSwitch: (switchId) => set({ switchId }),
+  toggleSound: () => set((state) => ({ soundOn: !state.soundOn })),
   /** Charge un modèle prédéfini (page Claviers) avant d'ouvrir le configurateur. */
   applyPreset: ({ layoutId, caseMaterial, caseColor, keycapMaterial, colors, switchId }) =>
     set({ layoutId, caseMaterial, caseColor, keycapMaterial, colors: { ...colors }, switchId }),

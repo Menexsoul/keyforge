@@ -31,19 +31,37 @@ export function paintZones(geometry, colorOfZone) {
   attr.needsUpdate = true
 }
 
+/**
+ * Enfonce (dy < 0) ou relève une seule touche : on déplace ses sommets, sans rien reconstruire.
+ * Les plages de sommets de chaque touche sont retenues à la construction (`key` = index de la touche).
+ */
+export function offsetKey(geometry, keyIndex, dy) {
+  const position = geometry.attributes.position
+  for (const { key, start, count } of geometry.userData.ranges) {
+    if (key !== keyIndex) continue
+    for (let i = start; i < start + count; i++) position.setY(i, position.getY(i) + dy)
+  }
+  position.needsUpdate = true
+}
+
+/** Index de la touche à laquelle appartient un sommet (clic sur une keycap). */
+export function keyOfVertex(geometry, vertex) {
+  return geometry.userData.ranges.find((r) => vertex >= r.start && vertex < r.start + r.count)?.key ?? -1
+}
+
 /** Toutes les keycaps du layout en une seule géométrie. */
 export function buildCapsGeometry(keys, width, depth) {
   const parts = []
   const ranges = []
   let offset = 0
-  for (const k of keys) {
+  keys.forEach((k, key) => {
     const g = getKeycapGeometry(k.w - GAP, k.h - GAP, k.profile).clone()
     g.translate(k.x - width / 2, PLATE_Y, k.z - depth / 2)
     const count = g.attributes.position.count
-    ranges.push({ zone: k.zone, start: offset, count })
+    ranges.push({ zone: k.zone, key, start: offset, count })
     offset += count
     parts.push(g)
-  }
+  })
   const merged = mergeGeometries(parts)
   parts.forEach((g) => g.dispose())
   return withColorRanges(merged, ranges, offset)
@@ -139,8 +157,8 @@ export function buildLegendsGeometry(keys, width, depth, atlas) {
   const atlasW = atlas.cols * CELL_W
   const atlasH = atlas.rows * CELL_H
 
-  for (const k of keys) {
-    if (!k.label) continue
+  keys.forEach((k, key) => {
+    if (!k.label) return
     const capW = k.w - GAP
     const capD = k.h - GAP
     const { height, slope } = ROW_PROFILES[Math.min(k.profile, ROW_PROFILES.length - 1)]
@@ -176,8 +194,8 @@ export function buildLegendsGeometry(keys, width, depth, atlas) {
       }
     }
     const count = (SEG_X + 1) * (SEG_Z + 1)
-    ranges.push({ zone: k.zone, start: first, count })
-  }
+    ranges.push({ zone: k.zone, key, start: first, count })
+  })
 
   const geometry = new BufferGeometry()
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
