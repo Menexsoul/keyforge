@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import Keyboards from './pages/Keyboards'
 import About from './pages/About'
 import Contact from './pages/Contact'
+import Accessibility from './pages/Accessibility'
 import NotFound from './pages/NotFound'
 
 // Le configurateur embarque three.js (~1 Mo) : il n'est pas dans le bundle des pages vitrine.
@@ -46,6 +47,7 @@ export default function App() {
         />
         <Route path="a-propos" element={<About />} />
         <Route path="contact" element={<Contact />} />
+        <Route path="accessibilite" element={<Accessibility />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

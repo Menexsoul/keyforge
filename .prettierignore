@@ -1,0 +1,5 @@
+dist
+node_modules
+package-lock.json
+# HTML5 sans "/>" sur les balises vides (règle du cours) : Prettier les rajouterait
+index.html

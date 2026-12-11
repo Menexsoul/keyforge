@@ -13,8 +13,8 @@ const navClass = ({ isActive }) =>
 
 function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-3" aria-label="KeyForge, accueil">
-      <img src="/keyforge-mark.svg" alt="" width="32" height="32" className="size-8" />
+    <Link to="/" className="flex items-center gap-3">
+      <img src="/assets/logos/keyforge-mark.svg" alt="" width="32" height="32" className="size-8" />
       <span className="font-display text-xl font-bold tracking-tight">KeyForge</span>
     </Link>
   )
@@ -52,14 +52,26 @@ function Header() {
           aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
           onClick={() => setOpen((v) => !v)}
         >
-          <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            className="size-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
             {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
           </svg>
         </button>
       </div>
 
       {open && (
-        <nav id="menu-mobile" aria-label="Navigation mobile" onClick={closeOnLink} className="border-t border-line px-4 pb-4 md:hidden">
+        <nav
+          id="menu-mobile"
+          aria-label="Navigation mobile"
+          onClick={closeOnLink}
+          className="border-t border-line px-4 pb-4 md:hidden"
+        >
           <ul className="flex flex-col py-2 text-base">
             {NAV.map((item) => (
               <li key={item.to}>
@@ -84,22 +96,41 @@ function Footer() {
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[2fr_1fr_1fr]">
         <div className="space-y-3">
           <Logo />
-          <p className="max-w-sm text-sm text-ink-muted">
-            Claviers mécaniques sur mesure, forgés touche par touche.
-          </p>
+          <p className="max-w-sm text-sm text-ink-muted">Claviers mécaniques sur mesure, forgés touche par touche.</p>
         </div>
         <div>
           <p className="label text-ink-muted">Explorer</p>
           <ul className="mt-3 space-y-2 text-sm">
-            <li><Link to="/configurateur" className="hover:text-molten">Configurateur</Link></li>
-            <li><Link to="/claviers" className="hover:text-molten">Modèles</Link></li>
+            <li>
+              <Link to="/configurateur" className="inline-block py-1 hover:text-molten">
+                Configurateur
+              </Link>
+            </li>
+            <li>
+              <Link to="/claviers" className="inline-block py-1 hover:text-molten">
+                Modèles
+              </Link>
+            </li>
           </ul>
         </div>
         <div>
           <p className="label text-ink-muted">KeyForge</p>
           <ul className="mt-3 space-y-2 text-sm">
-            <li><Link to="/a-propos" className="hover:text-molten">À propos</Link></li>
-            <li><Link to="/contact" className="hover:text-molten">Contact</Link></li>
+            <li>
+              <Link to="/a-propos" className="inline-block py-1 hover:text-molten">
+                À propos
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact" className="inline-block py-1 hover:text-molten">
+                Contact
+              </Link>
+            </li>
+            <li>
+              <Link to="/accessibilite" className="inline-block py-1 hover:text-molten">
+                Accessibilité : partiellement conforme
+              </Link>
+            </li>
           </ul>
         </div>
       </div>

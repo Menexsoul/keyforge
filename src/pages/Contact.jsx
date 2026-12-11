@@ -10,7 +10,8 @@ const EMPTY = { name: '', email: '', subject: SUBJECTS[0], message: '' }
 function validate(values) {
   const errors = {}
   if (values.name.trim().length < 2) errors.name = 'Indiquez votre nom (2 caractères minimum).'
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = 'Indiquez une adresse e-mail valide, par exemple nom@exemple.fr.'
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email))
+    errors.email = 'Indiquez une adresse e-mail valide, par exemple nom@exemple.fr.'
   if (values.message.trim().length < 10) errors.message = 'Votre message doit faire au moins 10 caractères.'
   return errors
 }
@@ -71,8 +72,8 @@ export default function Contact() {
           Un doute entre deux switchs, une couleur introuvable ? Écrivez-nous, l’atelier répond sous 48 h.
         </p>
         <p className="mt-6 rounded-md border border-line bg-surface p-4 text-sm text-ink-muted">
-          Site de démonstration : le formulaire est vérifié dans votre navigateur, mais aucun message n’est envoyé
-          ni enregistré.
+          Site de démonstration : le formulaire est vérifié dans votre navigateur, mais aucun message n’est envoyé ni
+          enregistré.
         </p>
       </div>
 
@@ -96,10 +97,27 @@ export default function Contact() {
       ) : (
         <form noValidate onSubmit={submit} className="space-y-6 rounded-lg border border-line bg-surface p-6 sm:p-8">
           <Field id="name" label="Nom" error={errors.name}>
-            <input id="name" name="name" autoComplete="name" value={values.name} onChange={update} className={inputClass(errors.name)} {...aria('name')} />
+            <input
+              id="name"
+              name="name"
+              autoComplete="name"
+              value={values.name}
+              onChange={update}
+              className={inputClass(errors.name)}
+              {...aria('name')}
+            />
           </Field>
           <Field id="email" label="E-mail" error={errors.email}>
-            <input id="email" name="email" type="email" autoComplete="email" value={values.email} onChange={update} className={inputClass(errors.email)} {...aria('email')} />
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              value={values.email}
+              onChange={update}
+              className={inputClass(errors.email)}
+              {...aria('email')}
+            />
           </Field>
           <Field id="subject" label="Sujet">
             <select id="subject" name="subject" value={values.subject} onChange={update} className={inputClass(false)}>
@@ -109,7 +127,15 @@ export default function Contact() {
             </select>
           </Field>
           <Field id="message" label="Message" error={errors.message}>
-            <textarea id="message" name="message" rows={6} value={values.message} onChange={update} className={inputClass(errors.message)} {...aria('message')} />
+            <textarea
+              id="message"
+              name="message"
+              rows={6}
+              value={values.message}
+              onChange={update}
+              className={inputClass(errors.message)}
+              {...aria('message')}
+            />
           </Field>
           <button type="submit" className={`${btnPrimary} w-full sm:w-auto`}>
             Envoyer le message

@@ -11,10 +11,11 @@ import { usePageTitle } from '../lib/usePageTitle'
 export default function Configurator() {
   usePageTitle('Configurateur')
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 p-4 lg:h-[calc(100svh-4rem)] lg:grid-cols-3">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 p-4 lg:h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,1fr)_24rem] 2xl:grid-cols-[minmax(0,2fr)_minmax(24rem,1fr)]">
       <section
-        aria-label="Aperçu du clavier"
-        className="sticky top-16 z-10 h-[42svh] rounded-lg bg-bg lg:static lg:col-span-2 lg:h-auto lg:min-h-0"
+        id="apercu-3d"
+        aria-label="Aperçu 3D du clavier"
+        className="sticky top-16 z-10 h-[42svh] rounded-lg bg-bg lg:static lg:h-auto lg:min-h-0"
       >
         <Scene />
       </section>

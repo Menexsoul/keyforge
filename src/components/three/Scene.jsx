@@ -1,6 +1,7 @@
-import { Suspense, useEffect } from 'react'
+import { Suspense, useEffect, useRef } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
 import { Bounds, ContactShadows, Environment, Lightformer, OrbitControls, useBounds } from '@react-three/drei'
+import { Vector3 } from 'three'
 import Keyboard from './Keyboard'
 import { useConfig } from '../../store/useConfig'
 
@@ -13,6 +14,51 @@ function FitOnLayoutChange() {
   }, [bounds, layoutId])
   return null
 }
+
+const UP = new Vector3(0, 1, 0)
+const START = [0, 13, 17]
+
+/**
+ * Donne aux boutons (hors de la 3D) l'accès à la caméra et aux contrôles.
+ * On écrit dans une ref : aucun nouveau rendu React.
+ */
+function ViewBridge({ viewRef }) {
+  const bounds = useBounds()
+  const camera = useThree((s) => s.camera)
+  const controls = useThree((s) => s.controls)
+  const invalidate = useThree((s) => s.invalidate)
+  useEffect(() => {
+    if (!controls) return
+    const offset = () => camera.position.clone().sub(controls.target)
+    const apply = (v) => {
+      camera.position.copy(controls.target).add(v)
+      controls.update()
+      invalidate()
+    }
+    viewRef.current = {
+      rotate: (angle) => apply(offset().applyAxisAngle(UP, angle)),
+      zoom: (factor) => {
+        const v = offset()
+        const len = Math.min(controls.maxDistance, Math.max(controls.minDistance, v.length() * factor))
+        apply(v.setLength(len))
+      },
+      reset: () => {
+        controls.target.set(0, 0, 0)
+        apply(new Vector3(...START))
+        bounds.refresh().clip().fit()
+      },
+    }
+  }, [bounds, camera, controls, invalidate, viewRef])
+  return null
+}
+
+const VIEW_BUTTONS = [
+  { label: 'Tourner vers la gauche', icon: '↺', run: (v) => v.rotate(-Math.PI / 8) },
+  { label: 'Tourner vers la droite', icon: '↻', run: (v) => v.rotate(Math.PI / 8) },
+  { label: 'Zoomer', icon: '+', run: (v) => v.zoom(0.85) },
+  { label: 'Dézoomer', icon: '−', run: (v) => v.zoom(1.18) },
+  { label: 'Recentrer la vue', icon: '⌖', run: (v) => v.reset() },
+]
 
 /** En développement : expose le moteur de rendu pour mesurer (draw calls, triangles). */
 function DevStats() {
@@ -43,55 +89,83 @@ function FittedBounds({ children }) {
  * (aucun fichier HDRI à télécharger), ombre de contact, caméra orbitale.
  */
 export default function Scene() {
+  const viewRef = useRef(null)
   return (
-    <Canvas
-      shadows="percentage"
-      frameloop="demand" // une image n'est calculée que si quelque chose change
-      dpr={[1, 1.75]} // plafonné : au-delà, coût GPU élevé pour un gain invisible
-      camera={{ position: [0, 13, 17], fov: 32 }}
-      gl={{ antialias: true, alpha: true }}
-      role="img"
-      aria-label="Aperçu 3D du clavier configuré. Faites glisser pour le tourner, molette ou pincement pour zoomer."
-    >
-      <DevStats />
-      <ambientLight intensity={0.25} />
-      <directionalLight
-        position={[6, 12, 6]}
-        intensity={1.6}
-        castShadow
-        shadow-mapSize={[2048, 2048]}
-        shadow-camera-left={-14}
-        shadow-camera-right={14}
-        shadow-camera-top={9}
-        shadow-camera-bottom={-9}
-        shadow-bias={-0.0004}
-      />
+    <div className="relative h-full">
+      <Canvas
+        shadows="percentage"
+        frameloop="demand" // une image n'est calculée que si quelque chose change
+        dpr={[1, 1.75]} // plafonné : au-delà, coût GPU élevé pour un gain invisible
+        camera={{ position: [0, 13, 17], fov: 32 }}
+        gl={{ antialias: true, alpha: true }}
+      >
+        <DevStats />
+        <ambientLight intensity={0.25} />
+        <directionalLight
+          position={[6, 12, 6]}
+          intensity={1.6}
+          castShadow
+          shadow-mapSize={[2048, 2048]}
+          shadow-camera-left={-14}
+          shadow-camera-right={14}
+          shadow-camera-top={9}
+          shadow-camera-bottom={-9}
+          shadow-bias={-0.0004}
+        />
 
-      {/* Studio : softboxes virtuelles qui donnent les reflets sur le métal */}
-      <Environment resolution={256}>
-        <Lightformer form="rect" intensity={2.2} position={[0, 6, -6]} scale={[14, 4, 1]} />
-        <Lightformer form="rect" intensity={1.2} position={[-8, 3, 2]} rotation-y={Math.PI / 2} scale={[8, 3, 1]} />
-        <Lightformer form="rect" intensity={0.8} color="#ff5a1f" position={[8, 2, 0]} rotation-y={-Math.PI / 2} scale={[6, 1.5, 1]} />
-        <Lightformer form="circle" intensity={1.5} position={[0, 10, 0]} rotation-x={Math.PI / 2} scale={4} />
-      </Environment>
+        {/* Studio : softboxes virtuelles qui donnent les reflets sur le métal */}
+        <Environment resolution={256}>
+          <Lightformer form="rect" intensity={2.2} position={[0, 6, -6]} scale={[14, 4, 1]} />
+          <Lightformer form="rect" intensity={1.2} position={[-8, 3, 2]} rotation-y={Math.PI / 2} scale={[8, 3, 1]} />
+          <Lightformer
+            form="rect"
+            intensity={0.8}
+            color="#ff5a1f"
+            position={[8, 2, 0]}
+            rotation-y={-Math.PI / 2}
+            scale={[6, 1.5, 1]}
+          />
+          <Lightformer form="circle" intensity={1.5} position={[0, 10, 0]} rotation-x={Math.PI / 2} scale={4} />
+        </Environment>
 
-      <Suspense fallback={null}>
-        <FittedBounds>
-          <Keyboard />
-          <FitOnLayoutChange />
-        </FittedBounds>
-      </Suspense>
+        <Suspense fallback={null}>
+          <FittedBounds>
+            <Keyboard />
+            <FitOnLayoutChange />
+            <ViewBridge viewRef={viewRef} />
+          </FittedBounds>
+        </Suspense>
 
-      <ContactShadows position={[0, -1.25, 0]} opacity={0.55} scale={34} blur={2.6} far={4} />
+        <ContactShadows position={[0, -1.25, 0]} opacity={0.55} scale={34} blur={2.6} far={4} />
 
-      <OrbitControls
-        makeDefault
-        enablePan={false}
-        minDistance={8}
-        maxDistance={32}
-        minPolarAngle={0.15}
-        maxPolarAngle={Math.PI / 2.15}
-      />
-    </Canvas>
+        <OrbitControls
+          makeDefault
+          enablePan={false}
+          minDistance={8}
+          maxDistance={32}
+          minPolarAngle={0.15}
+          maxPolarAngle={Math.PI / 2.15}
+        />
+      </Canvas>
+
+      {/* Alternative au glisser et au pincement (WCAG 2.5.1 et 2.5.7) : tout se fait aussi au clavier */}
+      <div className="absolute inset-x-0 bottom-2 flex flex-wrap items-center justify-center gap-2 px-2">
+        <p className="hidden text-xs text-ink-muted sm:block">Glissez pour tourner · molette pour zoomer</p>
+        <div className="flex gap-1 rounded-md border border-line bg-surface/90 p-1 backdrop-blur">
+          {VIEW_BUTTONS.map((b) => (
+            <button
+              key={b.label}
+              type="button"
+              aria-label={b.label}
+              title={b.label}
+              onClick={() => viewRef.current && b.run(viewRef.current)}
+              className="grid size-11 place-items-center rounded-sm text-lg hover:bg-surface-raised"
+            >
+              <span aria-hidden="true">{b.icon}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
   )
 }

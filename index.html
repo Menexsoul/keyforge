@@ -1,26 +1,31 @@
 <!doctype html>
 <html lang="fr" data-theme="dark">
   <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/keyforge-mark.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="KeyForge — concevez votre clavier mécanique sur mesure dans un configurateur 3D." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <meta name="theme-color" content="#0e0f11" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KeyForge — Claviers mécaniques sur mesure</title>
+    <meta name="description" content="KeyForge — concevez votre clavier mécanique sur mesure dans un configurateur 3D.">
+    <meta name="theme-color" content="#0e0f11">
+    <link rel="icon" type="image/svg+xml" href="/assets/logos/keyforge-mark.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
-    />
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    >
     <!-- Sur l'accueil, l'image principale est demandée tout de suite (avant le JavaScript) -->
     <script>
       if (location.pathname === '/') {
         const l = document.createElement('link')
-        Object.assign(l, { rel: 'preload', as: 'image', href: '/images/hero-keyboard.webp', fetchPriority: 'high' })
+        Object.assign(l, {
+          rel: 'preload',
+          as: 'image',
+          href: '/assets/imgs/hero-keyboard.webp',
+          fetchPriority: 'high',
+        })
         document.head.appendChild(l)
       }
     </script>
-    <title>KeyForge — Claviers mécaniques sur mesure</title>
   </head>
   <body>
     <div id="root"></div>

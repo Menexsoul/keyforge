@@ -11,8 +11,8 @@ export default function Keyboards() {
       <p className="label text-molten">Modèles</p>
       <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">Nos claviers</h1>
       <p className="mt-4 max-w-xl text-lg text-ink-muted">
-        Six modèles composés par l’atelier. Choisissez-en un comme point de départ : chaque détail reste
-        modifiable dans le configurateur.
+        Six modèles composés par l’atelier. Choisissez-en un comme point de départ : chaque détail reste modifiable dans
+        le configurateur.
       </p>
 
       <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

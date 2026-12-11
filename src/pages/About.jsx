@@ -3,8 +3,14 @@ import { btnPrimary } from '../lib/ui'
 import { usePageTitle } from '../lib/usePageTitle'
 
 const VALUES = [
-  { title: 'Voir avant de choisir', text: 'Chaque option s’affiche aussitôt en 3D : matière, couleur, format. Pas de surprise à la livraison.' },
-  { title: 'Un prix transparent', text: 'Le total se met à jour à chaque clic, et son détail est toujours consultable.' },
+  {
+    title: 'Voir avant de choisir',
+    text: 'Chaque option s’affiche aussitôt en 3D : matière, couleur, format. Pas de surprise à la livraison.',
+  },
+  {
+    title: 'Un prix transparent',
+    text: 'Le total se met à jour à chaque clic, et son détail est toujours consultable.',
+  },
   { title: 'Fait pour durer', text: 'Boîtiers en aluminium, keycaps PBT qui ne brillent pas, switchs remplaçables.' },
 ]
 
@@ -25,8 +31,8 @@ export default function About() {
         Un atelier de claviers, en ligne.
       </h1>
       <p className="mt-6 text-lg text-ink-muted">
-        Un clavier mécanique se choisit comme un outil : à la main. KeyForge vous laisse composer le vôtre pièce
-        par pièce et le voir prendre forme sous vos yeux, sans avoir à imaginer le résultat sur une fiche technique.
+        Un clavier mécanique se choisit comme un outil : à la main. KeyForge vous laisse composer le vôtre pièce par
+        pièce et le voir prendre forme sous vos yeux, sans avoir à imaginer le résultat sur une fiche technique.
       </p>
 
       <section className="mt-16">
@@ -44,8 +50,8 @@ export default function About() {
       <section className="mt-16">
         <h2 className="font-display text-2xl font-semibold">Le projet</h2>
         <p className="mt-4 text-ink-muted">
-          KeyForge est le Projet Fil Orange 2027 : un site vitrine en front-end uniquement, sans serveur. La marque,
-          les produits et les prix sont fictifs ; aucune commande n’est réellement passée.
+          KeyForge est le Projet Fil Orange 2027 : un site vitrine en front-end uniquement, sans serveur. La marque, les
+          produits et les prix sont fictifs ; aucune commande n’est réellement passée.
         </p>
         <dl className="mt-8 divide-y divide-line rounded-lg border border-line">
           {STACK.map(([tech, role]) => (

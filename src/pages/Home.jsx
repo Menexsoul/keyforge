@@ -6,9 +6,17 @@ import { btnPrimary, btnSecondary } from '../lib/ui'
 import { usePageTitle } from '../lib/usePageTitle'
 
 const STEPS = [
-  { n: '01', title: 'Choisissez un format', text: '60 %, 75 %, TKL ou complet : de l’ultra-compact au pavé numérique.' },
+  {
+    n: '01',
+    title: 'Choisissez un format',
+    text: '60 %, 75 %, TKL ou complet : de l’ultra-compact au pavé numérique.',
+  },
   { n: '02', title: 'Habillez-le', text: 'Boîtier aluminium ou polycarbonate, keycaps PBT ou ABS, couleurs par zone.' },
-  { n: '03', title: 'Choisissez la frappe', text: 'Linéaire, tactile, clicky ou silencieux : quatre switchs, quatre caractères.' },
+  {
+    n: '03',
+    title: 'Choisissez la frappe',
+    text: 'Linéaire, tactile, clicky ou silencieux : quatre switchs, quatre caractères.',
+  },
 ]
 
 const FACTS = [
@@ -30,8 +38,8 @@ export default function Home() {
             Forgez le clavier qui vous ressemble.
           </h1>
           <p className="mt-6 max-w-md text-lg text-ink-muted">
-            Format, matières, couleurs et switchs : composez votre clavier et voyez-le prendre forme en 3D,
-            prix affiché à chaque choix.
+            Format, matières, couleurs et switchs : composez votre clavier et voyez-le prendre forme en 3D, prix affiché
+            à chaque choix.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/configurateur" className={btnPrimary}>
@@ -43,14 +51,14 @@ export default function Home() {
           </div>
         </div>
         <div className="overflow-hidden">
-        <img
-          src="/images/hero-keyboard.webp"
-          alt="Clavier KeyForge 75 % en aluminium, keycaps crème et anthracite, touches Échap et Entrée orange"
-          width="1243"
-          height="624"
-          fetchPriority="high"
-          className="w-full scale-[1.3]"
-        />
+          <img
+            src="/assets/imgs/hero-keyboard.webp"
+            alt="Clavier KeyForge 75 % en aluminium, keycaps crème et anthracite, touches Échap et Entrée orange"
+            width="1243"
+            height="624"
+            fetchPriority="high"
+            className="w-full scale-[1.3]"
+          />
         </div>
       </section>
 
@@ -91,7 +99,7 @@ export default function Home() {
             <p className="label text-molten">Pour commencer</p>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight">Nos modèles</h2>
           </div>
-          <Link to="/claviers" className="text-sm font-semibold text-molten hover:underline">
+          <Link to="/claviers" className="inline-block py-1 text-sm font-semibold text-molten hover:underline">
             Tous les modèles →
           </Link>
         </div>

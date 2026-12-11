@@ -15,62 +15,75 @@ const ZONES = [
 
 const priceTag = (amount) => (amount > 0 ? `+${formatPrice(amount)}` : 'Inclus')
 
-/** Groupe de cartes à choix unique (format, matériau, switch). */
-function OptionCards({ label, options, value, onChange, columns = 2, render }) {
+/**
+ * Groupe de cartes à choix unique : de vrais boutons radio (balise native),
+ * masqués visuellement ; la carte entière est leur <label>.
+ * Le groupe est nommé par sa légende visible, ou par le titre de section (labelledBy).
+ */
+function OptionCards({ name, legend, labelledBy, options, value, onChange, columns = 2, render }) {
   return (
-    <div role="radiogroup" aria-label={label} className={`grid gap-2 ${columns === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
-      {options.map((o) => {
-        const selected = o.id === value
-        return (
-          <button
+    <fieldset aria-labelledby={legend ? undefined : labelledBy}>
+      {legend && <legend className="mb-2 text-sm text-ink-muted">{legend}</legend>}
+      <div className={`grid gap-2 ${columns === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
+        {options.map((o) => (
+          <label
             key={o.id}
-            type="button"
-            role="radio"
-            aria-checked={selected}
-            onClick={() => onChange(o.id)}
-            className={`rounded-lg border p-3 text-left transition-colors duration-150 ${
-              selected ? 'border-molten bg-molten-soft outline outline-1 outline-molten' : 'border-line hover:bg-surface-raised'
-            }`}
+            className="block cursor-pointer rounded-lg border border-line p-3 transition-colors duration-150 hover:bg-surface-raised has-checked:border-molten has-checked:bg-molten-soft has-checked:ring-1 has-checked:ring-molten has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-molten"
           >
-            {render(o)}
-          </button>
-        )
-      })}
-    </div>
-  )
-}
-
-function Swatches({ label, options, value, onChange }) {
-  return (
-    <fieldset className="space-y-2">
-      <legend className="text-sm text-ink-muted">{label}</legend>
-      <div className="flex flex-wrap gap-2">
-        {options.map((o) => {
-          const selected = o.hex === value
-          return (
-            <button
-              key={o.hex}
-              type="button"
-              title={o.name}
-              aria-label={o.name}
-              aria-pressed={selected}
-              onClick={() => onChange(o.hex)}
-              className={`size-8 rounded-sm border border-line transition-shadow duration-150 ${
-                selected ? 'ring-2 ring-molten ring-offset-2 ring-offset-surface' : 'hover:ring-1 hover:ring-ink-muted'
-              }`}
-              style={{ backgroundColor: o.hex }}
+            <input
+              type="radio"
+              name={name}
+              value={o.id}
+              checked={o.id === value}
+              onChange={() => onChange(o.id)}
+              className="sr-only"
             />
-          )
-        })}
+            {render(o)}
+          </label>
+        ))}
       </div>
     </fieldset>
   )
 }
 
-function Section({ title, children }) {
+/** Nuancier : boutons radio natifs ; la couleur choisie est aussi écrite en toutes lettres. */
+function Swatches({ name, legend, options, value, onChange }) {
+  const selected = options.find((o) => o.hex === value)
   return (
-    <section className="space-y-4">
-      <h2 className="label text-ink-muted">{title}</h2>
+    <fieldset>
+      <legend className="mb-2 text-sm text-ink-muted">
+        {legend} <span className="text-ink">· {selected?.name ?? 'Personnalisée'}</span>
+      </legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map((o) => (
+          <label key={o.hex} title={o.name} className="cursor-pointer">
+            <input
+              type="radio"
+              name={name}
+              value={o.hex}
+              checked={o.hex === value}
+              onChange={() => onChange(o.hex)}
+              className="peer sr-only"
+            />
+            <span
+              aria-hidden="true"
+              className="block size-8 rounded-sm border border-line transition-shadow duration-150 hover:ring-1 hover:ring-ink-muted peer-checked:ring-2 peer-checked:ring-molten peer-checked:ring-offset-2 peer-checked:ring-offset-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-molten"
+              style={{ backgroundColor: o.hex }}
+            />
+            <span className="sr-only">{o.name}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )
+}
+
+function Section({ id, title, children }) {
+  return (
+    <section aria-labelledby={id} className="space-y-4">
+      <h2 id={id} className="label text-ink-muted">
+        {title}
+      </h2>
       {children}
     </section>
   )
@@ -106,7 +119,7 @@ function PriceFooter({ config }) {
           aria-expanded={open}
           aria-controls="recap"
           onClick={() => setOpen((v) => !v)}
-          className="h-11 rounded-md border border-line px-4 text-sm hover:bg-surface-raised"
+          className="h-11 rounded-md border border-line px-4 text-sm whitespace-nowrap hover:bg-surface-raised"
         >
           {open ? 'Masquer le détail' : 'Voir le détail'}
         </button>
@@ -121,25 +134,32 @@ export default function ConfigPanel() {
   const layout = layouts[layoutId]
 
   return (
-    <aside className="flex min-h-0 flex-col gap-8 rounded-lg lg:overflow-y-auto border border-line bg-surface p-6">
+    <form
+      aria-labelledby="titre-configurateur"
+      onSubmit={(e) => e.preventDefault()}
+      className="flex min-h-0 flex-col gap-8 rounded-lg border border-line bg-surface p-6 lg:overflow-y-auto"
+    >
       <div>
         <p className="label text-molten">Configurateur</p>
-        <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight">Forgez votre clavier</h1>
+        <h1 id="titre-configurateur" className="mt-1 font-display text-3xl font-semibold tracking-tight">
+          Forgez votre clavier
+        </h1>
         <p className="mt-2 font-mono text-sm text-ink-muted">
           {layout.name} · {layout.keyCount} touches
         </p>
       </div>
 
-      <Section title="Format">
+      <Section id="titre-format" title="Format">
         <OptionCards
-          label="Format du clavier"
+          name="format"
+          labelledBy="titre-format"
           options={FORMATS}
           value={layoutId}
           onChange={config.setLayout}
           render={(f) => (
             <>
               <span className="flex items-baseline justify-between">
-                <span className="font-display text-lg font-semibold">{f.name}</span>
+                <span className="font-display text-lg font-semibold whitespace-nowrap">{f.name}</span>
                 <span className="font-mono text-xs text-ink-muted">{formatPrice(f.basePrice)}</span>
               </span>
               <span className="block font-mono text-xs text-ink-muted">{f.keyCount} touches</span>
@@ -149,9 +169,10 @@ export default function ConfigPanel() {
         />
       </Section>
 
-      <Section title="Boîtier">
+      <Section id="titre-boitier" title="Boîtier">
         <OptionCards
-          label="Matériau du boîtier"
+          name="materiau-boitier"
+          legend="Matériau"
           options={catalog.caseMaterials}
           value={caseMaterial}
           onChange={config.setCaseMaterial}
@@ -163,12 +184,19 @@ export default function ConfigPanel() {
             </>
           )}
         />
-        <Swatches label="Couleur" options={catalog.caseColors} value={caseColor} onChange={config.setCaseColor} />
+        <Swatches
+          name="couleur-boitier"
+          legend="Couleur"
+          options={catalog.caseColors}
+          value={caseColor}
+          onChange={config.setCaseColor}
+        />
       </Section>
 
-      <Section title="Keycaps">
+      <Section id="titre-keycaps" title="Keycaps">
         <OptionCards
-          label="Matière des keycaps"
+          name="matiere-keycaps"
+          legend="Matière"
           options={catalog.keycapMaterials}
           value={keycapMaterial}
           onChange={config.setKeycapMaterial}
@@ -183,7 +211,8 @@ export default function ConfigPanel() {
         {ZONES.map((z) => (
           <Swatches
             key={z.id}
-            label={z.name}
+            name={`couleur-${z.id}`}
+            legend={z.name}
             options={catalog.keycapColors}
             value={colors[z.id]}
             onChange={(hex) => config.setZoneColor(z.id, hex)}
@@ -191,16 +220,21 @@ export default function ConfigPanel() {
         ))}
       </Section>
 
-      <Section title="Switchs">
+      <Section id="titre-switchs" title="Switchs">
         <OptionCards
-          label="Switchs"
+          name="switch"
+          labelledBy="titre-switchs"
           options={catalog.switches}
           value={switchId}
           onChange={config.setSwitch}
           columns={1}
           render={(s) => (
             <span className="flex gap-3">
-              <span aria-hidden="true" className="mt-1 size-3 shrink-0 rounded-sm" style={{ backgroundColor: s.color }} />
+              <span
+                aria-hidden="true"
+                className="mt-1 size-3 shrink-0 rounded-sm"
+                style={{ backgroundColor: s.color }}
+              />
               <span className="flex-1">
                 <span className="flex items-baseline justify-between gap-2">
                   <span className="font-semibold">
@@ -219,6 +253,6 @@ export default function ConfigPanel() {
       </Section>
 
       <PriceFooter config={config} />
-    </aside>
+    </form>
   )
 }
