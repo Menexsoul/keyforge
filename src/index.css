@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Tokens de la charte KeyForge
+   Thème sombre par défaut ; thème clair via <html data-theme="light">
+   ------------------------------------------------------------------ */
+:root,
+[data-theme="dark"] {
+  --bg: #0e0f11;
+  --surface: #17191c;
+  --surface-raised: #21242a;
+  --line: #2c3036;
+  --steel: #3a3f47;
+  --ink: #f2efea;
+  --ink-muted: #a3a29e;
+  --molten: #ff5a1f;
+  --on-molten: #0e0f11;
+  --molten-soft: #3a1a0e;
+  --focus-ring: var(--molten);
+  --success: #3fb97a;
+  --danger: #f2555a;
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f6f4f0;
+  --surface: #ffffff;
+  --surface-raised: #ece9e3;
+  --line: #dad6cf;
+  --steel: #3a3f47;
+  --ink: #16171a;
+  --ink-muted: #5e5c58;
+  --molten: #c2410c;
+  --on-molten: #ffffff;
+  --molten-soft: #fbe3d6;
+  --success: #1f7a4d;
+  --danger: #b42318;
+  --shadow-card: 0 8px 24px rgba(22, 23, 26, 0.08);
+  color-scheme: light;
+}
+
+/* Les tokens deviennent des utilitaires Tailwind : bg-surface, text-molten, rounded-lg… */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-line: var(--line);
+  --color-steel: var(--steel);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-molten: var(--molten);
+  --color-on-molten: var(--on-molten);
+  --color-molten-soft: var(--molten-soft);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+
+  --shadow-card: var(--shadow-card);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Styles typographiques de la charte */
+@utility label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

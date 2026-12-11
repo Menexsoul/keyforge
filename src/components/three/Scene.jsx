@@ -1,0 +1,55 @@
+import { Suspense } from 'react'
+import { Canvas } from '@react-three/fiber'
+import { ContactShadows, Environment, Lightformer, OrbitControls } from '@react-three/drei'
+import Keyboard from './Keyboard'
+
+/**
+ * Scène du configurateur : éclairage studio construit localement
+ * (aucun fichier HDRI à télécharger), ombre de contact, caméra orbitale.
+ */
+export default function Scene() {
+  return (
+    <Canvas
+      shadows="percentage"
+      dpr={[1, 2]}
+      camera={{ position: [0, 13, 17], fov: 32 }}
+      gl={{ antialias: true, alpha: true }}
+      aria-label="Aperçu 3D du clavier"
+    >
+      <ambientLight intensity={0.25} />
+      <directionalLight
+        position={[6, 12, 6]}
+        intensity={1.6}
+        castShadow
+        shadow-mapSize={[2048, 2048]}
+        shadow-camera-left={-12}
+        shadow-camera-right={12}
+        shadow-camera-top={8}
+        shadow-camera-bottom={-8}
+      />
+
+      {/* Studio : softboxes virtuelles qui donnent les reflets sur le métal */}
+      <Environment resolution={256}>
+        <Lightformer form="rect" intensity={2.2} position={[0, 6, -6]} scale={[14, 4, 1]} />
+        <Lightformer form="rect" intensity={1.2} position={[-8, 3, 2]} rotation-y={Math.PI / 2} scale={[8, 3, 1]} />
+        <Lightformer form="rect" intensity={0.8} color="#ff5a1f" position={[8, 2, 0]} rotation-y={-Math.PI / 2} scale={[6, 1.5, 1]} />
+        <Lightformer form="circle" intensity={1.5} position={[0, 10, 0]} rotation-x={Math.PI / 2} scale={4} />
+      </Environment>
+
+      <Suspense fallback={null}>
+        <Keyboard />
+      </Suspense>
+
+      <ContactShadows position={[0, -1.25, 0]} opacity={0.55} scale={30} blur={2.6} far={4} />
+
+      <OrbitControls
+        makeDefault
+        enablePan={false}
+        minDistance={9}
+        maxDistance={26}
+        minPolarAngle={0.15}
+        maxPolarAngle={Math.PI / 2.15}
+      />
+    </Canvas>
+  )
+}
