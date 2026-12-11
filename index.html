@@ -6,6 +6,20 @@
     <title>KeyForge — Claviers mécaniques sur mesure</title>
     <meta name="description" content="KeyForge — concevez votre clavier mécanique sur mesure dans un configurateur 3D.">
     <meta name="theme-color" content="#0e0f11">
+    <!-- Thème posé avant l'affichage : choix mémorisé, sinon réglage clair / sombre de l'appareil -->
+    <script>
+      {
+        let theme
+        try {
+          theme = localStorage.getItem('keyforge-theme')
+        } catch {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        }
+        document.documentElement.dataset.theme = theme
+        document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#f6f4f0' : '#0e0f11'
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/assets/logos/keyforge-mark.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

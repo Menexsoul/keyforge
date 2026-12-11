@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { btnPrimary } from '../../lib/ui'
+import { useTheme } from '../../store/useTheme'
 
 const NAV = [
   { to: '/claviers', label: 'Claviers' },
@@ -26,6 +27,40 @@ function Logo() {
   )
 }
 
+/** Bouton clair / sombre : l'icône montre le thème vers lequel on bascule. */
+function ThemeToggle() {
+  const { theme, toggle } = useTheme()
+  const label = theme === 'light' ? 'Passer en thème sombre' : 'Passer en thème clair'
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={label}
+      title={label}
+      className="grid size-11 place-items-center rounded-md border border-line text-ink-muted transition-colors duration-150 hover:text-ink"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        className="size-5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        aria-hidden="true"
+      >
+        {theme === 'light' ? (
+          <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />
+        ) : (
+          <>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </>
+        )}
+      </svg>
+    </button>
+  )
+}
+
 function Header() {
   const [open, setOpen] = useState(false)
 
@@ -39,36 +74,40 @@ function Header() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <Logo />
 
-        <nav aria-label="Navigation principale" className="hidden items-center gap-6 text-sm md:flex">
-          {NAV.map((item) => (
-            <NavLink key={item.to} to={item.to} className={navClass}>
-              {item.label}
-            </NavLink>
-          ))}
-          <Link to="/configurateur" className={btnPrimary}>
-            Configurer
-          </Link>
-        </nav>
+        <div className="flex items-center gap-3 sm:gap-6">
+          <nav aria-label="Navigation principale" className="hidden items-center gap-6 text-sm md:flex">
+            {NAV.map((item) => (
+              <NavLink key={item.to} to={item.to} className={navClass}>
+                {item.label}
+              </NavLink>
+            ))}
+            <Link to="/configurateur" className={btnPrimary}>
+              Configurer
+            </Link>
+          </nav>
 
-        <button
-          type="button"
-          className="grid size-11 place-items-center rounded-md border border-line md:hidden"
-          aria-expanded={open}
-          aria-controls="menu-mobile"
-          aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            className="size-5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            aria-hidden="true"
+          <ThemeToggle />
+
+          <button
+            type="button"
+            className="grid size-11 place-items-center rounded-md border border-line md:hidden"
+            aria-expanded={open}
+            aria-controls="menu-mobile"
+            aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+            onClick={() => setOpen((v) => !v)}
           >
-            {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-          </svg>
-        </button>
+            <svg
+              viewBox="0 0 24 24"
+              className="size-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+        </div>
       </div>
 
       {open && (

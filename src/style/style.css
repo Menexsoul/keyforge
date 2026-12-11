@@ -2,7 +2,7 @@
 
 /* ------------------------------------------------------------------
    Tokens de la charte KeyForge
-   Thème sombre par défaut ; thème clair via <html data-theme="light">
+   Thème choisi par index.html et src/store/useTheme.js (réglage de l'appareil ou bouton)
    ------------------------------------------------------------------ */
 :root,
 [data-theme='dark'] {

@@ -68,6 +68,7 @@ export default function Accessibility() {
           </li>
           <li>Formulaire de contact : chaque champ a son libellé, les erreurs sont reliées au champ concerné.</li>
           <li>Animations réduites si le système le demande (« réduire les animations »).</li>
+          <li>Thème clair ou sombre selon le réglage de l’appareil, modifiable avec le bouton de l’en-tête.</li>
         </ul>
       </section>
 

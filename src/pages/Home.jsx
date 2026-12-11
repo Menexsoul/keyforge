@@ -50,7 +50,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <div className="overflow-hidden">
+        <div className="overflow-hidden rounded-lg">
           <img
             src={`${import.meta.env.BASE_URL}assets/imgs/hero-keyboard.webp`}
             alt="Clavier KeyForge 75 % en aluminium, keycaps crème et anthracite, touches Échap et Entrée orange"
