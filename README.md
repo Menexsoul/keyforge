@@ -2,7 +2,7 @@
 
 Site vitrine d'une marque fictive de claviers mécaniques sur mesure, avec un **configurateur 3D** : on choisit le format, le boîtier, les keycaps et les switchs, le clavier change en direct et le prix se met à jour.
 
-Projet Fil Orange, réalisé seul. Site 100 % front-end, sans back-end.
+Projet fictif de site vitrine. Site 100 % front-end, sans back-end.
 
 **Site en ligne : https://menexsoul.github.io/keyforge/**
 

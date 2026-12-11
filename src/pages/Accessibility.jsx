@@ -26,8 +26,8 @@ export default function Accessibility() {
       <h1 className="mt-3 font-display text-4xl font-bold tracking-tight">Déclaration d’accessibilité</h1>
       <p className="mt-6 text-ink-muted">
         KeyForge s’engage à rendre son site accessible à tous, conformément au RGAA 4 (référentiel français fondé sur
-        les WCAG) et à l’European Accessibility Act. Cette déclaration s’applique au site KeyForge, projet de
-        démonstration réalisé dans le cadre du Projet Fil Orange 2027.
+        les WCAG) et à l’European Accessibility Act. Cette déclaration s’applique au site KeyForge, projet fictif de
+        site vitrine.
       </p>
 
       <section aria-labelledby="etat" className="mt-12">

@@ -141,7 +141,7 @@ function Footer() {
         </div>
       </div>
       <p className="border-t border-line px-4 py-4 text-center text-xs text-ink-muted">
-        Projet Fil Orange 2027 — KeyForge est une marque fictive, aucune vente n'est réalisée.
+        Projet fictif de site vitrine — KeyForge est une marque fictive, aucune vente n'est réalisée.
       </p>
     </footer>
   )

@@ -50,8 +50,8 @@ export default function About() {
       <section className="mt-16">
         <h2 className="font-display text-2xl font-semibold">Le projet</h2>
         <p className="mt-4 text-ink-muted">
-          KeyForge est le Projet Fil Orange 2027 : un site vitrine en front-end uniquement, sans serveur. La marque, les
-          produits et les prix sont fictifs ; aucune commande n’est réellement passée.
+          KeyForge est un projet fictif de site vitrine, en front-end uniquement, sans serveur. La marque, les produits
+          et les prix sont fictifs ; aucune commande n’est réellement passée.
         </p>
         <dl className="mt-8 divide-y divide-line rounded-lg border border-line">
           {STACK.map(([tech, role]) => (
