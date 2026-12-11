@@ -1,16 +1,98 @@
-# React + Vite
+# KeyForge
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Site vitrine d'une marque fictive de claviers mécaniques sur mesure, avec un **configurateur 3D** : on choisit le format, le boîtier, les keycaps et les switchs, le clavier change en direct et le prix se met à jour.
 
-Currently, two official plugins are available:
+Projet Fil Orange, réalisé seul. Site 100 % front-end, sans back-end.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Site en ligne : https://GITHUB_USER.github.io/keyforge/**
 
-## React Compiler
+## Fonctionnalités
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Configurateur 3D**
+  - Clavier généré par le code à partir d'un fichier JSON : formats 60 %, 75 %, TKL et 100 % (AZERTY).
+  - Keycaps sculptées (profil par rangée, cuvette, légendes posées sur la surface).
+  - Boîtier en aluminium ou en polycarbonate, keycaps en PBT ou en ABS, chacun avec un rendu différent.
+  - Couleurs par zone : alphas, modificateurs, accents.
+  - Switchs linéaire, tactile ou clicky, avec leur fiche technique.
+  - Prix calculé en direct, avec le détail.
+  - Tourner et zoomer à la souris, au doigt ou avec des boutons.
+- **Vitrine** : accueil, modèles prêts à configurer, à propos, contact (formulaire simulé), déclaration d'accessibilité.
+- **Responsive** de 360 à 1920 px. Sur mobile, l'aperçu 3D reste visible au-dessus des options.
 
-## Expanding the Oxlint configuration
+## Technologies
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| Rôle                               | Outil                                         |
+| ---------------------------------- | --------------------------------------------- |
+| Interface                          | React 19                                      |
+| Rendu 3D                           | Three.js, React Three Fiber, drei             |
+| Style                              | Tailwind CSS 4                                |
+| État partagé (configuration, prix) | Zustand                                       |
+| Routage                            | React Router                                  |
+| Build et serveur de développement  | Vite                                          |
+| Qualité du code                    | oxlint, Prettier                              |
+| Hébergement                        | GitHub Pages (déploiement par GitHub Actions) |
+
+## Lancer le projet
+
+Il faut Node.js 20.19 ou plus récent.
+
+```bash
+npm install
+npm run dev        # serveur de développement : http://localhost:5173
+```
+
+| Commande               | Rôle                                        |
+| ---------------------- | ------------------------------------------- |
+| `npm run build`        | Version de production dans `dist/`          |
+| `npm run preview`      | Sert la version de production en local      |
+| `npm run lint`         | Vérifie le code (oxlint)                    |
+| `npm run format`       | Met en forme le code (Prettier)             |
+| `npm run format:check` | Vérifie la mise en forme sans rien modifier |
+
+## Organisation des fichiers
+
+```text
+public/
+  assets/imgs/        images
+  assets/logos/       logo et icône
+src/
+  components/         en-tête, pied de page, panneau d'options, cartes
+  components/three/   scène 3D, géométrie du clavier et des keycaps
+  data/               formats (layouts.json), catalogue et prix, modèles prédéfinis
+  lib/                calcul du prix, outils partagés
+  pages/              une page par route
+  store/              configuration en cours (Zustand)
+  style/style.css     thème de la charte graphique (couleurs, polices)
+scripts/              copie de index.html en 404.html pour GitHub Pages
+```
+
+## Choix techniques
+
+- **Aucun fichier 3D importé.** Les touches sont calculées à partir de `layouts.json` (position, largeur, zone de chaque touche). Ajouter un format revient à ajouter une liste de touches.
+- **Une seule source de vérité.** La configuration vit dans le store Zustand. La 3D, le panneau d'options et le prix la lisent.
+- **Performance.**
+  - Toutes les keycaps sont fusionnées en un seul objet : 7 appels de dessin au lieu de plus de 300.
+  - La scène n'est redessinée que lorsqu'elle change, donc 0 image par seconde au repos.
+  - Le configurateur est chargé à la demande, ce qui garde les pages vitrine légères.
+- **Accessibilité.**
+  - Les options sont de vrais boutons radio, utilisables au clavier.
+  - Des boutons remplacent le glisser pour tourner et zoomer la 3D.
+  - Le focus reste visible et les animations sont réduites si le système le demande.
+- **Lighthouse** : 100 en accessibilité, bonnes pratiques et SEO sur les pages du site.
+
+## Déploiement
+
+Chaque envoi sur la branche `main` lance le workflow `.github/workflows/deploy.yml` :
+
+1. installation des dépendances ;
+2. vérification du code ;
+3. build ;
+4. publication sur GitHub Pages.
+
+Le site est servi sous `/keyforge/`. La copie `404.html` permet d'ouvrir ou de recharger directement une page comme `/keyforge/configurateur`.
+
+## Ressources
+
+- Polices : Space Grotesk, Inter et JetBrains Mono (Google Fonts, licence SIL Open Font License).
+- Logo, textes et image d'accueil : créés pour le projet. L'image d'accueil est un rendu du configurateur.
+- KeyForge est une marque fictive. Les prix sont indicatifs et aucune commande n'est réelle.

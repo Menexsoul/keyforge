@@ -14,7 +14,13 @@ const navClass = ({ isActive }) =>
 function Logo() {
   return (
     <Link to="/" className="flex items-center gap-3">
-      <img src="/assets/logos/keyforge-mark.svg" alt="" width="32" height="32" className="size-8" />
+      <img
+        src={`${import.meta.env.BASE_URL}assets/logos/keyforge-mark.svg`}
+        alt=""
+        width="32"
+        height="32"
+        className="size-8"
+      />
       <span className="font-display text-xl font-bold tracking-tight">KeyForge</span>
     </Link>
   )

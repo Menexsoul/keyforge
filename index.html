@@ -15,12 +15,12 @@
     >
     <!-- Sur l'accueil, l'image principale est demandée tout de suite (avant le JavaScript) -->
     <script>
-      if (location.pathname === '/') {
+      if (location.pathname === '%BASE_URL%') {
         const l = document.createElement('link')
         Object.assign(l, {
           rel: 'preload',
           as: 'image',
-          href: '/assets/imgs/hero-keyboard.webp',
+          href: '%BASE_URL%assets/imgs/hero-keyboard.webp',
           fetchPriority: 'high',
         })
         document.head.appendChild(l)

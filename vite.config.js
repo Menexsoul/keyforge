@@ -3,6 +3,8 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
-export default defineConfig({
+// En production, le site est servi par GitHub Pages sous /keyforge/
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/keyforge/' : '/',
   plugins: [react(), tailwindcss()],
-})
+}))
