@@ -1,4 +1,8 @@
+import layouts from '../data/layouts.json'
 import { useConfig } from '../store/useConfig'
+
+// Ordre explicite : JS trie les clés numériques ("60", "75", "100") avant "tkl".
+const FORMATS = ['60', '75', 'tkl', '100'].map((id) => layouts[id])
 
 const CASE_COLORS = [
   { name: 'Acier', hex: '#3a3f47' },
@@ -54,19 +58,55 @@ function Swatches({ label, options, value, onChange }) {
   )
 }
 
+function FormatPicker({ value, onChange }) {
+  return (
+    <div role="radiogroup" aria-label="Format du clavier" className="grid grid-cols-2 gap-2">
+      {FORMATS.map((f) => {
+        const selected = f.id === value
+        return (
+          <button
+            key={f.id}
+            type="button"
+            role="radio"
+            aria-checked={selected}
+            onClick={() => onChange(f.id)}
+            className={`rounded-lg border p-3 text-left transition-colors duration-150 ${
+              selected ? 'border-2 border-molten bg-molten-soft' : 'border-line hover:bg-surface-raised'
+            }`}
+          >
+            <span className="block font-display text-lg font-semibold">{f.name}</span>
+            <span className="block font-mono text-xs text-ink-muted">{f.keyCount} touches</span>
+            <span className="mt-1 block text-xs text-ink-muted">{f.description}</span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
 export default function ConfigPanel() {
+  const layoutId = useConfig((s) => s.layoutId)
   const caseColor = useConfig((s) => s.caseColor)
   const colors = useConfig((s) => s.colors)
+  const setLayout = useConfig((s) => s.setLayout)
   const setCaseColor = useConfig((s) => s.setCaseColor)
   const setZoneColor = useConfig((s) => s.setZoneColor)
+  const layout = layouts[layoutId]
 
   return (
     <aside className="flex flex-col gap-8 overflow-y-auto rounded-lg border border-line bg-surface p-6">
       <div>
         <p className="label text-molten">Configurateur</p>
         <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight">Forgez votre clavier</h1>
-        <p className="mt-2 text-sm text-ink-muted">Format 75 % · 84 touches</p>
+        <p className="mt-2 font-mono text-sm text-ink-muted">
+          {layout.name} · {layout.keyCount} touches
+        </p>
       </div>
+
+      <section className="space-y-4">
+        <h2 className="label text-ink-muted">Format</h2>
+        <FormatPicker value={layoutId} onChange={setLayout} />
+      </section>
 
       <section className="space-y-4">
         <h2 className="label text-ink-muted">Boîtier</h2>

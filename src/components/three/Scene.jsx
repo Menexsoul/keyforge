@@ -1,7 +1,18 @@
-import { Suspense } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { ContactShadows, Environment, Lightformer, OrbitControls } from '@react-three/drei'
+import { Bounds, ContactShadows, Environment, Lightformer, OrbitControls, useBounds } from '@react-three/drei'
 import Keyboard from './Keyboard'
+import { useConfig } from '../../store/useConfig'
+
+/** Recadre la caméra sur le clavier quand le format change. */
+function FitOnLayoutChange() {
+  const bounds = useBounds()
+  const layoutId = useConfig((s) => s.layoutId)
+  useEffect(() => {
+    bounds.refresh().clip().fit()
+  }, [bounds, layoutId])
+  return null
+}
 
 /**
  * Scène du configurateur : éclairage studio construit localement
@@ -22,10 +33,11 @@ export default function Scene() {
         intensity={1.6}
         castShadow
         shadow-mapSize={[2048, 2048]}
-        shadow-camera-left={-12}
-        shadow-camera-right={12}
-        shadow-camera-top={8}
-        shadow-camera-bottom={-8}
+        shadow-camera-left={-14}
+        shadow-camera-right={14}
+        shadow-camera-top={9}
+        shadow-camera-bottom={-9}
+        shadow-bias={-0.0004}
       />
 
       {/* Studio : softboxes virtuelles qui donnent les reflets sur le métal */}
@@ -37,16 +49,19 @@ export default function Scene() {
       </Environment>
 
       <Suspense fallback={null}>
-        <Keyboard />
+        <Bounds fit clip observe margin={0.72}>
+          <Keyboard />
+          <FitOnLayoutChange />
+        </Bounds>
       </Suspense>
 
-      <ContactShadows position={[0, -1.25, 0]} opacity={0.55} scale={30} blur={2.6} far={4} />
+      <ContactShadows position={[0, -1.25, 0]} opacity={0.55} scale={34} blur={2.6} far={4} />
 
       <OrbitControls
         makeDefault
         enablePan={false}
-        minDistance={9}
-        maxDistance={26}
+        minDistance={8}
+        maxDistance={32}
         minPolarAngle={0.15}
         maxPolarAngle={Math.PI / 2.15}
       />
