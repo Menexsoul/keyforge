@@ -13,7 +13,7 @@ const CASE_HEIGHT = 0.9
 const TILT = 0.07 // inclinaison de frappe (radians)
 
 /** Transforme les rangées du JSON en touches positionnées. */
-export function buildKeys(layout) {
+function buildKeys(layout) {
   const keys = []
   const rowGaps = layout.rowGaps ?? []
   const offset = layout.profileOffset ?? 0
