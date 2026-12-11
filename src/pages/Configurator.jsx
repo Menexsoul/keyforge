@@ -1,0 +1,24 @@
+import Scene from '../components/three/Scene'
+import ConfigPanel from '../components/ConfigPanel'
+import { usePageTitle } from '../lib/usePageTitle'
+
+/**
+ * Page du configurateur, chargée à la demande (React.lazy) :
+ * three.js n'est téléchargé que si le visiteur ouvre cette page.
+ * Mobile : aperçu 3D collé en haut, options qui défilent dessous, prix collé en bas.
+ * Desktop : aperçu sur 2 colonnes, panneau à droite avec son propre défilement.
+ */
+export default function Configurator() {
+  usePageTitle('Configurateur')
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 p-4 lg:h-[calc(100svh-4rem)] lg:grid-cols-3">
+      <section
+        aria-label="Aperçu du clavier"
+        className="sticky top-16 z-10 h-[42svh] rounded-lg bg-bg lg:static lg:col-span-2 lg:h-auto lg:min-h-0"
+      >
+        <Scene />
+      </section>
+      <ConfigPanel />
+    </div>
+  )
+}

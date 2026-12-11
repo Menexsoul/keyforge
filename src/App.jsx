@@ -1,27 +1,41 @@
-import Scene from './components/three/Scene'
-import ConfigPanel from './components/ConfigPanel'
+import { lazy, Suspense } from 'react'
+import { Route, Routes } from 'react-router'
+import SiteLayout from './components/layout/SiteLayout'
+import Home from './pages/Home'
+import Keyboards from './pages/Keyboards'
+import About from './pages/About'
+import Contact from './pages/Contact'
+import NotFound from './pages/NotFound'
+
+// Le configurateur embarque three.js (~1 Mo) : il n'est chargé qu'à l'ouverture de sa page.
+const Configurator = lazy(() => import('./pages/Configurator'))
+
+function Loading() {
+  return (
+    <div role="status" className="grid h-[calc(100svh-4rem)] place-items-center text-ink-muted">
+      <p className="font-mono text-sm">Chargement de l’atelier 3D…</p>
+    </div>
+  )
+}
 
 export default function App() {
   return (
-    <div className="flex h-full flex-col">
-      <header className="flex items-center justify-between border-b border-line px-6 py-4">
-        <a href="/" className="flex items-center gap-3">
-          <img src="/keyforge-mark.svg" alt="" className="size-8" />
-          <span className="font-display text-xl font-bold tracking-tight">KeyForge</span>
-        </a>
-        <nav aria-label="Navigation principale" className="hidden gap-6 text-sm text-ink-muted sm:flex">
-          <span>Claviers</span>
-          <span>Guide</span>
-          <span>À propos</span>
-        </nav>
-      </header>
-
-      <main className="grid min-h-0 flex-1 grid-rows-[55vh_1fr] gap-4 p-4 lg:grid-cols-3 lg:grid-rows-1">
-        <section className="min-h-0 rounded-lg lg:col-span-2" aria-label="Aperçu du clavier">
-          <Scene />
-        </section>
-        <ConfigPanel />
-      </main>
-    </div>
+    <Routes>
+      <Route element={<SiteLayout />}>
+        <Route index element={<Home />} />
+        <Route path="claviers" element={<Keyboards />} />
+        <Route
+          path="configurateur"
+          element={
+            <Suspense fallback={<Loading />}>
+              <Configurator />
+            </Suspense>
+          }
+        />
+        <Route path="a-propos" element={<About />} />
+        <Route path="contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   )
 }

@@ -4,6 +4,7 @@ import { Color, Shape } from 'three'
 import layouts from '../../data/layouts.json'
 import catalog from '../../data/catalog.json'
 import { useConfig } from '../../store/useConfig'
+import { buildKeys } from '../../lib/layoutKeys'
 import { ROW_PROFILES, dishAt, getKeycapGeometry, topSize } from './keycapGeometry'
 
 // Dimensions en unités de touche (1u = une touche standard ≈ 19 mm)
@@ -12,37 +13,6 @@ const PLATE_Y = 0.12 // hauteur de la plaque sur laquelle reposent les keycaps
 const CASE_PADDING = 0.45
 const CASE_HEIGHT = 0.9
 const TILT = 0.07 // inclinaison de frappe (radians)
-
-/** Transforme les rangées du JSON en touches positionnées. */
-function buildKeys(layout) {
-  const keys = []
-  const rowGaps = layout.rowGaps ?? []
-  const offset = layout.profileOffset ?? 0
-  let z = 0
-  let width = 0
-  layout.rows.forEach((row, r) => {
-    let x = 0
-    row.forEach((key, i) => {
-      x += key.x ?? 0 // espace vide avant la touche (blocs séparés)
-      const w = key.w ?? 1
-      const h = key.h ?? 1 // touche sur deux rangées (+ et Entrée du pavé)
-      keys.push({
-        id: `${r}-${i}`,
-        label: key.l,
-        zone: key.z ?? 'alpha',
-        w,
-        h,
-        x: x + w / 2,
-        z: z + h / 2,
-        profile: r + offset,
-      })
-      x += w
-    })
-    width = Math.max(width, x)
-    z += 1 + (rowGaps[r] ?? 0)
-  })
-  return { keys, width, depth: z }
-}
 
 /** Légende foncée sur keycap claire, et inversement. */
 function legendColor(hex) {

@@ -21,6 +21,9 @@ export const useConfig = create((set) => ({
   setCaseColor: (caseColor) => set({ caseColor }),
   setKeycapMaterial: (keycapMaterial) => set({ keycapMaterial }),
   setSwitch: (switchId) => set({ switchId }),
+  /** Charge un modèle prédéfini (page Claviers) avant d'ouvrir le configurateur. */
+  applyPreset: ({ layoutId, caseMaterial, caseColor, keycapMaterial, colors, switchId }) =>
+    set({ layoutId, caseMaterial, caseColor, keycapMaterial, colors: { ...colors }, switchId }),
   setZoneColor: (zone, color) =>
     set((state) => ({ colors: { ...state.colors, [zone]: color } })),
 }))

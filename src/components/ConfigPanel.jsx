@@ -121,7 +121,7 @@ export default function ConfigPanel() {
   const layout = layouts[layoutId]
 
   return (
-    <aside className="flex min-h-0 flex-col gap-8 overflow-y-auto rounded-lg border border-line bg-surface p-6">
+    <aside className="flex min-h-0 flex-col gap-8 rounded-lg lg:overflow-y-auto border border-line bg-surface p-6">
       <div>
         <p className="label text-molten">Configurateur</p>
         <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight">Forgez votre clavier</h1>

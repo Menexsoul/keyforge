@@ -1,5 +1,5 @@
 import { Suspense, useEffect } from 'react'
-import { Canvas } from '@react-three/fiber'
+import { Canvas, useThree } from '@react-three/fiber'
 import { Bounds, ContactShadows, Environment, Lightformer, OrbitControls, useBounds } from '@react-three/drei'
 import Keyboard from './Keyboard'
 import { useConfig } from '../../store/useConfig'
@@ -12,6 +12,21 @@ function FitOnLayoutChange() {
     bounds.refresh().clip().fit()
   }, [bounds, layoutId])
   return null
+}
+
+/**
+ * Marge de recadrage selon la forme de l'aperçu : serrée sur grand écran large,
+ * plus lâche sur mobile (aperçu étroit) pour que le clavier ne soit pas rogné.
+ */
+function FittedBounds({ children }) {
+  const { width, height } = useThree((s) => s.size)
+  const aspect = width / height
+  const margin = aspect >= 1.6 ? 0.72 : aspect >= 1.1 ? 0.88 : 1.05
+  return (
+    <Bounds fit clip observe margin={margin}>
+      {children}
+    </Bounds>
+  )
 }
 
 /**
@@ -49,10 +64,10 @@ export default function Scene() {
       </Environment>
 
       <Suspense fallback={null}>
-        <Bounds fit clip observe margin={0.72}>
+        <FittedBounds>
           <Keyboard />
           <FitOnLayoutChange />
-        </Bounds>
+        </FittedBounds>
       </Suspense>
 
       <ContactShadows position={[0, -1.25, 0]} opacity={0.55} scale={34} blur={2.6} far={4} />

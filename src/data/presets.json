@@ -1,0 +1,74 @@
+[
+  {
+    "id": "forge-classic",
+    "name": "Forge Classic",
+    "tagline": "Le modèle signature",
+    "description": "Aluminium acier, keycaps crème et anthracite, Échap et Entrée en fusion.",
+    "layoutId": "75",
+    "caseMaterial": "alu",
+    "caseColor": "#3a3f47",
+    "keycapMaterial": "pbt",
+    "colors": { "alpha": "#e8e4dc", "mod": "#3a3f47", "accent": "#ff5a1f" },
+    "switchId": "anvil"
+  },
+  {
+    "id": "nordic",
+    "name": "Nordic",
+    "tagline": "Compact et lumineux",
+    "description": "Un 60 % clair et silencieux, qui libère de la place pour la souris.",
+    "layoutId": "60",
+    "caseMaterial": "plastic",
+    "caseColor": "#c9ccd1",
+    "keycapMaterial": "pbt",
+    "colors": { "alpha": "#f5f5f2", "mod": "#9a9ca0", "accent": "#8fd1b9" },
+    "switchId": "ghost"
+  },
+  {
+    "id": "midnight",
+    "name": "Midnight",
+    "tagline": "Pour les sessions tardives",
+    "description": "TKL bleu nuit, keycaps sombres et touches lavande. Switchs linéaires rapides.",
+    "layoutId": "tkl",
+    "caseMaterial": "alu",
+    "caseColor": "#1f2a44",
+    "keycapMaterial": "pbt",
+    "colors": { "alpha": "#3a3f47", "mod": "#1a1b1e", "accent": "#b9a6e0" },
+    "switchId": "ember"
+  },
+  {
+    "id": "atelier",
+    "name": "Atelier",
+    "tagline": "Le complet du bureau",
+    "description": "100 % sable avec pavé numérique, pour les tableurs et la saisie de chiffres.",
+    "layoutId": "100",
+    "caseMaterial": "alu",
+    "caseColor": "#d8cbb3",
+    "keycapMaterial": "pbt",
+    "colors": { "alpha": "#e8e4dc", "mod": "#3a3f47", "accent": "#e2b13c" },
+    "switchId": "anvil"
+  },
+  {
+    "id": "sauge",
+    "name": "Sauge",
+    "tagline": "Doux et feutré",
+    "description": "Boîtier vert sauge en polycarbonate, keycaps blanches et menthe.",
+    "layoutId": "75",
+    "caseMaterial": "plastic",
+    "caseColor": "#7d8f7a",
+    "keycapMaterial": "abs",
+    "colors": { "alpha": "#f5f5f2", "mod": "#8fd1b9", "accent": "#e8e4dc" },
+    "switchId": "ghost"
+  },
+  {
+    "id": "arcade",
+    "name": "Arcade",
+    "tagline": "Chaque frappe s'entend",
+    "description": "60 % noir, modificateurs en fusion et switchs clicky pour le plaisir du son.",
+    "layoutId": "60",
+    "caseMaterial": "alu",
+    "caseColor": "#1a1b1e",
+    "keycapMaterial": "abs",
+    "colors": { "alpha": "#1a1b1e", "mod": "#ff5a1f", "accent": "#b9a6e0" },
+    "switchId": "spark"
+  }
+]
