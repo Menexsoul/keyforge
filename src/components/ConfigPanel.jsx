@@ -18,6 +18,8 @@ const priceTag = (amount) => (amount > 0 ? `+${formatPrice(amount)}` : 'Inclus')
 /**
  * Groupe de cartes à choix unique : de vrais boutons radio (balise native),
  * masqués visuellement ; la carte entière est leur <label>.
+ * Le <label> est en position relative : sinon la case masquée (absolue) se place
+ * par rapport à la page, et le navigateur fait défiler la page jusqu'à elle au clic.
  * Le groupe est nommé par sa légende visible, ou par le titre de section (labelledBy).
  */
 function OptionCards({ name, legend, labelledBy, options, value, onChange, columns = 2, render }) {
@@ -28,7 +30,7 @@ function OptionCards({ name, legend, labelledBy, options, value, onChange, colum
         {options.map((o) => (
           <label
             key={o.id}
-            className="block cursor-pointer rounded-lg border border-line p-3 transition-colors duration-150 hover:bg-surface-raised has-checked:border-molten has-checked:bg-molten-soft has-checked:ring-1 has-checked:ring-molten has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-molten"
+            className="relative block cursor-pointer rounded-lg border border-line p-3 transition-colors duration-150 hover:bg-surface-raised has-checked:border-molten has-checked:bg-molten-soft has-checked:ring-1 has-checked:ring-molten has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-molten"
           >
             <input
               type="radio"
@@ -56,7 +58,7 @@ function Swatches({ name, legend, options, value, onChange }) {
       </legend>
       <div className="flex flex-wrap gap-2">
         {options.map((o) => (
-          <label key={o.hex} title={o.name} className="cursor-pointer">
+          <label key={o.hex} title={o.name} className="relative cursor-pointer">
             <input
               type="radio"
               name={name}
