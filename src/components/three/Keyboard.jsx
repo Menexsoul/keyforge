@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { RoundedBox, Text } from '@react-three/drei'
 import { Color, Shape } from 'three'
 import layouts from '../../data/layouts.json'
+import catalog from '../../data/catalog.json'
 import { useConfig } from '../../store/useConfig'
 import { ROW_PROFILES, dishAt, getKeycapGeometry, topSize } from './keycapGeometry'
 
@@ -96,7 +97,7 @@ function Legend({ label, color, w, d, profile }) {
   )
 }
 
-function Keycap({ keyData, color, position }) {
+function Keycap({ keyData, color, roughness, position }) {
   const { w, h, label, profile } = keyData
   const capW = w - GAP
   const capD = h - GAP
@@ -104,7 +105,7 @@ function Keycap({ keyData, color, position }) {
   return (
     <group position={position}>
       <mesh geometry={geometry} castShadow receiveShadow>
-        <meshStandardMaterial color={color} roughness={0.62} metalness={0} />
+        <meshStandardMaterial color={color} roughness={roughness} metalness={0} />
       </mesh>
       {label && <Legend label={label} color={legendColor(color)} w={capW} d={capD} profile={profile} />}
     </group>
@@ -115,6 +116,10 @@ export default function Keyboard() {
   const layoutId = useConfig((s) => s.layoutId)
   const caseColor = useConfig((s) => s.caseColor)
   const colors = useConfig((s) => s.colors)
+  const caseMaterialId = useConfig((s) => s.caseMaterial)
+  const keycapMaterialId = useConfig((s) => s.keycapMaterial)
+  const caseMaterial = catalog.caseMaterials.find((m) => m.id === caseMaterialId)
+  const keycapMaterial = catalog.keycapMaterials.find((m) => m.id === keycapMaterialId)
 
   const { keys, width, depth } = useMemo(() => buildKeys(layouts[layoutId]), [layoutId])
 
@@ -129,7 +134,7 @@ export default function Keyboard() {
         castShadow
         receiveShadow
       >
-        <meshStandardMaterial color={caseColor} metalness={0.85} roughness={0.32} />
+        <meshStandardMaterial color={caseColor} metalness={caseMaterial.metalness} roughness={caseMaterial.roughness} />
       </RoundedBox>
 
       {/* Plaque, visible entre les touches */}
@@ -144,6 +149,7 @@ export default function Keyboard() {
           key={k.id}
           keyData={k}
           color={colors[k.zone]}
+          roughness={keycapMaterial.roughness}
           position={[k.x - width / 2, PLATE_Y, k.z - depth / 2]}
         />
       ))}

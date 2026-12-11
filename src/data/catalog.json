@@ -1,0 +1,97 @@
+{
+  "caseMaterials": [
+    {
+      "id": "alu",
+      "name": "Aluminium anodisé",
+      "description": "Usiné dans la masse, lourd et stable",
+      "price": 60,
+      "metalness": 0.85,
+      "roughness": 0.32
+    },
+    {
+      "id": "plastic",
+      "name": "Polycarbonate",
+      "description": "Léger, son plus feutré",
+      "price": 0,
+      "metalness": 0,
+      "roughness": 0.45
+    }
+  ],
+  "caseColors": [
+    { "name": "Acier", "hex": "#3a3f47" },
+    { "name": "Argent", "hex": "#c9ccd1" },
+    { "name": "Noir", "hex": "#1a1b1e" },
+    { "name": "Bleu nuit", "hex": "#1f2a44" },
+    { "name": "Sauge", "hex": "#7d8f7a" },
+    { "name": "Sable", "hex": "#d8cbb3" }
+  ],
+  "keycapMaterials": [
+    {
+      "id": "pbt",
+      "name": "PBT",
+      "description": "Texture grenée, ne brille jamais",
+      "price": 35,
+      "roughness": 0.78
+    },
+    {
+      "id": "abs",
+      "name": "ABS",
+      "description": "Toucher lisse, couleurs éclatantes",
+      "price": 0,
+      "roughness": 0.38
+    }
+  ],
+  "keycapColors": [
+    { "name": "Crème", "hex": "#e8e4dc" },
+    { "name": "Blanc", "hex": "#f5f5f2" },
+    { "name": "Gris clair", "hex": "#9a9ca0" },
+    { "name": "Anthracite", "hex": "#3a3f47" },
+    { "name": "Noir", "hex": "#1a1b1e" },
+    { "name": "Molten", "hex": "#ff5a1f" },
+    { "name": "Menthe", "hex": "#8fd1b9" },
+    { "name": "Lavande", "hex": "#b9a6e0" },
+    { "name": "Moutarde", "hex": "#e2b13c" }
+  ],
+  "switches": [
+    {
+      "id": "ember",
+      "name": "Forge Ember",
+      "type": "Linéaire",
+      "force": 45,
+      "travel": 4.0,
+      "pricePerKey": 0.35,
+      "color": "#e5484d",
+      "description": "Course fluide sans bosse. Idéal pour le jeu."
+    },
+    {
+      "id": "anvil",
+      "name": "Forge Anvil",
+      "type": "Tactile",
+      "force": 55,
+      "travel": 4.0,
+      "pricePerKey": 0.4,
+      "color": "#b07a3c",
+      "description": "Une bosse légère à mi-course : vous sentez la frappe sans l'entendre."
+    },
+    {
+      "id": "spark",
+      "name": "Forge Spark",
+      "type": "Clicky",
+      "force": 60,
+      "travel": 4.0,
+      "pricePerKey": 0.45,
+      "color": "#3b82f6",
+      "description": "Bosse nette et clic sonore. Le plus expressif."
+    },
+    {
+      "id": "ghost",
+      "name": "Forge Ghost",
+      "type": "Linéaire silencieux",
+      "force": 40,
+      "travel": 3.7,
+      "pricePerKey": 0.55,
+      "color": "#9aa0a6",
+      "description": "Amorti en fin de course. Pour l'open space."
+    }
+  ]
+}
