@@ -4,7 +4,7 @@ Site vitrine d'une marque fictive de claviers mécaniques sur mesure, avec un **
 
 Projet Fil Orange, réalisé seul. Site 100 % front-end, sans back-end.
 
-**Site en ligne : https://GITHUB_USER.github.io/keyforge/**
+**Site en ligne : https://menexsoul.github.io/keyforge/**
 
 ## Fonctionnalités
 
