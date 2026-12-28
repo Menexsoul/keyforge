@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { usePageMeta } from '../lib/usePageMeta'
 import { btnPrimary } from '../lib/ui'
 
-const SUBJECTS = ['Question sur un modèle', 'Conseil pour choisir un switch', 'Suivi de commande', 'Autre']
+const SUBJECTS = ['Question sur un modèle', 'Conseil pour choisir un switch', 'Autre']
 
 const EMPTY = { name: '', email: '', subject: SUBJECTS[0], message: '' }
 
@@ -45,7 +45,7 @@ export default function Contact() {
 
   const update = (e) => setValues((v) => ({ ...v, [e.target.name]: e.target.value }))
 
-  // Aucun serveur : le message n'est envoyé nulle part, on simule la confirmation.
+  // Aucun serveur : le message n'est envoyé nulle part, on montre seulement la vérification.
   const submit = (e) => {
     e.preventDefault()
     const found = validate(values)
@@ -69,19 +69,19 @@ export default function Contact() {
         <p className="label text-molten">Contact</p>
         <h1 className="mt-3 font-display text-4xl font-bold tracking-tight">Une question ?</h1>
         <p className="mt-4 text-ink-muted">
-          Un doute entre deux switchs, une couleur introuvable ? Écrivez-nous, l’atelier répond sous 48 h.
+          Un doute entre deux switchs, une couleur introuvable ? C’est ici que vous écririez à l’atelier.
         </p>
         <p className="mt-6 rounded-md border border-line bg-surface p-4 text-sm text-ink-muted">
-          Site de démonstration : le formulaire est vérifié dans votre navigateur, mais aucun message n’est envoyé ni
-          enregistré.
+          KeyForge est une marque fictive : le formulaire est vérifié dans votre navigateur, mais aucun message n’est
+          envoyé ni enregistré.
         </p>
       </div>
 
       {sent ? (
         <div role="status" className="self-start rounded-lg border border-success p-8">
-          <h2 className="font-display text-2xl font-semibold">Merci, {values.name.trim()} !</h2>
+          <h2 className="font-display text-2xl font-semibold">Formulaire bien rempli</h2>
           <p className="mt-2 text-ink-muted">
-            Votre message a bien été pris en compte. Nous vous répondrons à {values.email}.
+            Sur un vrai site, votre message partirait maintenant. Ici, rien n’a été envoyé ni enregistré.
           </p>
           <button
             type="button"
@@ -91,7 +91,7 @@ export default function Contact() {
               setSent(false)
             }}
           >
-            Écrire un autre message
+            Refaire un essai
           </button>
         </div>
       ) : (
@@ -138,7 +138,7 @@ export default function Contact() {
             />
           </Field>
           <button type="submit" className={`${btnPrimary} w-full sm:w-auto`}>
-            Envoyer le message
+            Tester le formulaire
           </button>
         </form>
       )}
