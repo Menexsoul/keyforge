@@ -189,7 +189,7 @@ function Footer() {
 /** Gabarit commun : lien d'évitement, en-tête, page, pied de page. */
 export default function SiteLayout() {
   const { pathname } = useLocation()
-  const isConfigurator = pathname === '/configurateur'
+  const isConfigurator = pathname.replace(/\/$/, '') === '/configurateur' // avec ou sans « / » final
 
   // Chaque nouvelle page s'ouvre en haut.
   useEffect(() => {

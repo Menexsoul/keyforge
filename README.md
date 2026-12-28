@@ -64,7 +64,7 @@ src/
   pages/              une page par route
   store/              configuration en cours (Zustand)
   style/style.css     thème de la charte graphique (couleurs, polices)
-scripts/              copie de index.html en 404.html pour GitHub Pages
+scripts/              création d'un fichier HTML par page pour GitHub Pages
 ```
 
 ## Choix techniques
@@ -91,7 +91,7 @@ Chaque envoi sur la branche `main` lance le workflow `.github/workflows/deploy.y
 3. build ;
 4. publication sur GitHub Pages.
 
-Le site est servi sous `/keyforge/`. La copie `404.html` permet d'ouvrir ou de recharger directement une page comme `/keyforge/configurateur`.
+Le site est servi sous `/keyforge/`. Après le build, `scripts/static-pages.js` écrit un fichier HTML par page (liste dans `src/data/pages.json`) : une adresse comme `/keyforge/configurateur/` répond directement. Une adresse inconnue affiche `404.html`, avec un vrai code 404. Ajouter une page revient à ajouter sa route dans `App.jsx` et sa ligne dans `pages.json`.
 
 ## Ressources
 
