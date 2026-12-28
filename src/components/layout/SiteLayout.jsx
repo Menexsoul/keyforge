@@ -79,15 +79,21 @@ function Header() {
         <Logo />
 
         <div className="flex items-center gap-3 sm:gap-6">
-          <nav aria-label="Navigation principale" className="hidden items-center gap-6 text-sm md:flex">
-            {NAV.map((item) => (
-              <NavLink key={item.to} to={item.to} className={navClass}>
-                {item.label}
-              </NavLink>
-            ))}
-            <NavLink to="/configurateur" className={navButtonClass}>
-              Configurer
-            </NavLink>
+          <nav aria-label="Navigation principale" className="hidden text-sm md:block">
+            <ul className="flex items-center gap-6">
+              {NAV.map((item) => (
+                <li key={item.to}>
+                  <NavLink to={item.to} className={navClass}>
+                    {item.label}
+                  </NavLink>
+                </li>
+              ))}
+              <li>
+                <NavLink to="/configurateur" className={navButtonClass}>
+                  Configurer
+                </NavLink>
+              </li>
+            </ul>
           </nav>
 
           <ThemeToggle />
