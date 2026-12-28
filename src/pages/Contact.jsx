@@ -51,7 +51,13 @@ export default function Contact() {
     wasSent.current = sent
   }, [sent])
 
-  const update = (e) => setValues((v) => ({ ...v, [e.target.name]: e.target.value }))
+  const update = (e) => {
+    const { name, value } = e.target
+    const next = { ...values, [name]: value }
+    setValues(next)
+    // Une erreur affichée disparaît dès que le champ est corrigé. Aucune nouvelle erreur pendant la saisie.
+    if (errors[name] && !validate(next)[name]) setErrors({ ...errors, [name]: undefined })
+  }
 
   // Aucun serveur : le message n'est envoyé nulle part, on montre seulement la vérification.
   const submit = (e) => {
