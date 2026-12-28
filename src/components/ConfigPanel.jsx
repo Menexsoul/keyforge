@@ -92,12 +92,15 @@ function Section({ id, title, children }) {
   )
 }
 
-/** Pied de panneau : prix toujours visible + récapitulatif dépliable. */
+/**
+ * Pied de panneau : prix toujours visible + récapitulatif dépliable.
+ * Sur ordinateur il est hors de la zone qui défile ; sur mobile il reste collé en bas de l'écran.
+ */
 function PriceFooter({ config }) {
   const [open, setOpen] = useState(false)
   const { lines, total } = computePrice(config)
   return (
-    <div className="sticky bottom-0 -mx-6 -mb-6 border-t border-line bg-surface px-6 py-4">
+    <div className="sticky bottom-0 rounded-b-lg border-t border-line bg-surface px-6 py-4 lg:static">
       {open && (
         <dl id="recap" className="mb-4 space-y-2 text-sm">
           {lines.map((line) => (
@@ -140,123 +143,125 @@ export default function ConfigPanel() {
     <form
       aria-labelledby="titre-configurateur"
       onSubmit={(e) => e.preventDefault()}
-      className="flex min-h-0 flex-col gap-8 rounded-lg border border-line bg-surface p-6 lg:overflow-y-auto"
+      className="flex min-h-0 flex-col rounded-lg border border-line bg-surface"
     >
-      <div>
-        <p className="label text-molten">Configurateur</p>
-        <h1 id="titre-configurateur" className="mt-1 font-display text-3xl font-semibold tracking-tight">
-          Forgez votre clavier
-        </h1>
-        <p className="mt-2 font-mono text-sm text-ink-muted">
-          {layout.name} · {layout.keyCount} touches
-        </p>
-      </div>
+      <div className="flex flex-col gap-8 p-6 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
+        <div>
+          <p className="label text-molten">Configurateur</p>
+          <h1 id="titre-configurateur" className="mt-1 font-display text-3xl font-semibold tracking-tight">
+            Forgez votre clavier
+          </h1>
+          <p className="mt-2 font-mono text-sm text-ink-muted">
+            {layout.name} · {layout.keyCount} touches
+          </p>
+        </div>
 
-      <Section id="titre-format" title="Format">
-        <OptionCards
-          name="format"
-          labelledBy="titre-format"
-          options={FORMATS}
-          value={layoutId}
-          onChange={config.setLayout}
-          render={(f) => (
-            <>
-              <span className="flex items-baseline justify-between">
-                <span className="font-display text-lg font-semibold whitespace-nowrap">{f.name}</span>
-                <span className="font-mono text-xs text-ink-muted">{formatPrice(f.basePrice)}</span>
-              </span>
-              <span className="block font-mono text-xs text-ink-muted">{f.keyCount} touches</span>
-              <span className="mt-1 block text-xs text-ink-muted">{f.description}</span>
-            </>
-          )}
-        />
-      </Section>
-
-      <Section id="titre-boitier" title="Boîtier">
-        <OptionCards
-          name="materiau-boitier"
-          legend="Matériau"
-          options={catalog.caseMaterials}
-          value={caseMaterial}
-          onChange={config.setCaseMaterial}
-          render={(m) => (
-            <>
-              <span className="block font-semibold">{m.name}</span>
-              <span className="block text-xs text-ink-muted">{m.description}</span>
-              <span className="mt-1 block font-mono text-xs">{priceTag(m.price)}</span>
-            </>
-          )}
-        />
-        <Swatches
-          name="couleur-boitier"
-          legend="Couleur"
-          options={catalog.caseColors}
-          value={caseColor}
-          onChange={config.setCaseColor}
-        />
-      </Section>
-
-      <Section id="titre-keycaps" title="Keycaps">
-        <OptionCards
-          name="matiere-keycaps"
-          legend="Matière"
-          options={catalog.keycapMaterials}
-          value={keycapMaterial}
-          onChange={config.setKeycapMaterial}
-          render={(m) => (
-            <>
-              <span className="block font-semibold">{m.name}</span>
-              <span className="block text-xs text-ink-muted">{m.description}</span>
-              <span className="mt-1 block font-mono text-xs">{priceTag(m.price)}</span>
-            </>
-          )}
-        />
-        {ZONES.map((z) => (
-          <Swatches
-            key={z.id}
-            name={`couleur-${z.id}`}
-            legend={z.name}
-            options={catalog.keycapColors}
-            value={colors[z.id]}
-            onChange={(hex) => config.setZoneColor(z.id, hex)}
+        <Section id="titre-format" title="Format">
+          <OptionCards
+            name="format"
+            labelledBy="titre-format"
+            options={FORMATS}
+            value={layoutId}
+            onChange={config.setLayout}
+            render={(f) => (
+              <>
+                <span className="flex items-baseline justify-between">
+                  <span className="font-display text-lg font-semibold whitespace-nowrap">{f.name}</span>
+                  <span className="font-mono text-xs text-ink-muted">{formatPrice(f.basePrice)}</span>
+                </span>
+                <span className="block font-mono text-xs text-ink-muted">{f.keyCount} touches</span>
+                <span className="mt-1 block text-xs text-ink-muted">{f.description}</span>
+              </>
+            )}
           />
-        ))}
-      </Section>
+        </Section>
 
-      <Section id="titre-switchs" title="Switchs">
-        <OptionCards
-          name="switch"
-          labelledBy="titre-switchs"
-          options={catalog.switches}
-          value={switchId}
-          onChange={(id) => {
-            config.setSwitch(id)
-            if (config.soundOn) previewSwitch(id) // on entend le switch qu'on vient de choisir
-          }}
-          columns={1}
-          render={(s) => (
-            <span className="flex gap-3">
-              <span
-                aria-hidden="true"
-                className="mt-1 size-3 shrink-0 rounded-sm"
-                style={{ backgroundColor: s.color }}
-              />
-              <span className="flex-1">
-                <span className="flex items-baseline justify-between gap-2">
-                  <span className="font-semibold">
-                    {s.name} <span className="font-normal text-ink-muted">· {s.type}</span>
+        <Section id="titre-boitier" title="Boîtier">
+          <OptionCards
+            name="materiau-boitier"
+            legend="Matériau"
+            options={catalog.caseMaterials}
+            value={caseMaterial}
+            onChange={config.setCaseMaterial}
+            render={(m) => (
+              <>
+                <span className="block font-semibold">{m.name}</span>
+                <span className="block text-xs text-ink-muted">{m.description}</span>
+                <span className="mt-1 block font-mono text-xs">{priceTag(m.price)}</span>
+              </>
+            )}
+          />
+          <Swatches
+            name="couleur-boitier"
+            legend="Couleur"
+            options={catalog.caseColors}
+            value={caseColor}
+            onChange={config.setCaseColor}
+          />
+        </Section>
+
+        <Section id="titre-keycaps" title="Keycaps">
+          <OptionCards
+            name="matiere-keycaps"
+            legend="Matière"
+            options={catalog.keycapMaterials}
+            value={keycapMaterial}
+            onChange={config.setKeycapMaterial}
+            render={(m) => (
+              <>
+                <span className="block font-semibold">{m.name}</span>
+                <span className="block text-xs text-ink-muted">{m.description}</span>
+                <span className="mt-1 block font-mono text-xs">{priceTag(m.price)}</span>
+              </>
+            )}
+          />
+          {ZONES.map((z) => (
+            <Swatches
+              key={z.id}
+              name={`couleur-${z.id}`}
+              legend={z.name}
+              options={catalog.keycapColors}
+              value={colors[z.id]}
+              onChange={(hex) => config.setZoneColor(z.id, hex)}
+            />
+          ))}
+        </Section>
+
+        <Section id="titre-switchs" title="Switchs">
+          <OptionCards
+            name="switch"
+            labelledBy="titre-switchs"
+            options={catalog.switches}
+            value={switchId}
+            onChange={(id) => {
+              config.setSwitch(id)
+              if (config.soundOn) previewSwitch(id) // on entend le switch qu'on vient de choisir
+            }}
+            columns={1}
+            render={(s) => (
+              <span className="flex gap-3">
+                <span
+                  aria-hidden="true"
+                  className="mt-1 size-3 shrink-0 rounded-sm"
+                  style={{ backgroundColor: s.color }}
+                />
+                <span className="flex-1">
+                  <span className="flex items-baseline justify-between gap-2">
+                    <span className="font-semibold">
+                      {s.name} <span className="font-normal text-ink-muted">· {s.type}</span>
+                    </span>
+                    <span className="font-mono text-xs">{formatPrice(s.pricePerKey)}/touche</span>
                   </span>
-                  <span className="font-mono text-xs">{formatPrice(s.pricePerKey)}/touche</span>
+                  <span className="block font-mono text-xs text-ink-muted">
+                    {s.force} g · {s.travel.toFixed(1).replace('.', ',')} mm
+                  </span>
+                  <span className="mt-1 block text-xs text-ink-muted">{s.description}</span>
                 </span>
-                <span className="block font-mono text-xs text-ink-muted">
-                  {s.force} g · {s.travel.toFixed(1).replace('.', ',')} mm
-                </span>
-                <span className="mt-1 block text-xs text-ink-muted">{s.description}</span>
               </span>
-            </span>
-          )}
-        />
-      </Section>
+            )}
+          />
+        </Section>
+      </div>
 
       <PriceFooter config={config} />
     </form>
