@@ -22,6 +22,9 @@ const LAYERS = [
 
 const optionPrice = (amount) => (amount ? `+${formatPrice(amount)}` : 'Inclus')
 
+/** « Boîtier, aluminium anodisé » : pas de majuscule au milieu de la ligne. PBT et Forge Anvil gardent les leurs. */
+const lineDetail = ({ label, detail }) => (label === 'Boîtier' ? detail[0].toLowerCase() + detail.slice(1) : detail)
+
 const materialRows = (materials, selectedId) =>
   materials.map((m) => ({ id: m.id, name: m.name, price: optionPrice(m.price), selected: m.id === selectedId }))
 
@@ -48,7 +51,7 @@ const layoutRows = Object.values(layouts)
 const STEPS = [
   {
     title: 'Les keycaps, sous vos doigts',
-    text: 'Le PBT a du grain et résiste mieux à la brillance que l’ABS, plus lisse et aux couleurs plus vives. Lettres, modificateurs et accents ont chacun leur teinte.',
+    text: 'Le PBT a du grain et résiste mieux à la brillance. L’ABS est plus lisse, avec des couleurs plus vives. Lettres, modificateurs et accents ont chacun leur teinte.',
     rows: materialRows(catalog.keycapMaterials, MODEL.keycapMaterial),
   },
   {
@@ -157,7 +160,12 @@ export default function ExplodedView() {
         <li>
           <h3>Le compte, pièce par pièce</h3>
           <Rows
-            rows={lines.map((l) => ({ id: l.label, name: l.label, detail: l.detail, price: formatPrice(l.amount) }))}
+            rows={lines.map((l) => ({
+              id: l.label,
+              name: l.label,
+              detail: lineDetail(l),
+              price: formatPrice(l.amount),
+            }))}
           />
           <p className="mt-4 flex items-baseline justify-between text-2xl">
             Total <span className="font-mono font-semibold text-molten">{formatPrice(total)}</span>

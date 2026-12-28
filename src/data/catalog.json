@@ -29,7 +29,7 @@
     {
       "id": "pbt",
       "name": "PBT",
-      "description": "Texture grenée, résiste mieux à la brillance que l'ABS",
+      "description": "Texture grenée, résiste mieux à la brillance que l’ABS",
       "price": 35,
       "roughness": 0.78
     },
@@ -71,7 +71,7 @@
       "travel": 4.0,
       "pricePerKey": 0.4,
       "color": "#b07a3c",
-      "description": "Une bosse légère à mi-course : vous sentez la frappe sans l'entendre."
+      "description": "Une bosse légère à mi-course : vous sentez la frappe sans l’entendre."
     },
     {
       "id": "spark",
@@ -91,7 +91,7 @@
       "travel": 3.7,
       "pricePerKey": 0.55,
       "color": "#9aa0a6",
-      "description": "Amorti en fin de course. Pour l'open space."
+      "description": "Amorti en fin de course. Pour l’open space."
     }
   ]
 }

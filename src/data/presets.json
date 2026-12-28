@@ -62,7 +62,7 @@
   {
     "id": "arcade",
     "name": "Arcade",
-    "tagline": "Chaque frappe s'entend",
+    "tagline": "Chaque frappe s’entend",
     "description": "60 % noir, modificateurs en fusion et switchs clicky pour le plaisir du son.",
     "layoutId": "60",
     "caseMaterial": "alu",

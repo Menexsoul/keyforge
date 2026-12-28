@@ -22,11 +22,11 @@
   {
     "path": "contact",
     "title": "Contact — KeyForge",
-    "description": "Le formulaire de contact de démonstration de KeyForge. Aucun message n'est envoyé ni enregistré."
+    "description": "Le formulaire de contact de démonstration de KeyForge. Aucun message n’est envoyé ni enregistré."
   },
   {
     "path": "accessibilite",
     "title": "Accessibilité — KeyForge",
-    "description": "Déclaration d'accessibilité de KeyForge : état de conformité, tests réalisés et limites connues."
+    "description": "Déclaration d’accessibilité de KeyForge : état de conformité, tests réalisés et limites connues."
   }
 ]
