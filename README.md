@@ -87,7 +87,7 @@ scripts/              création d’un fichier HTML par page, avec ses balises d
   - Des boutons remplacent le glisser pour tourner et zoomer la 3D.
   - Le focus reste visible et les animations sont réduites si le système le demande.
 - **Lighthouse** : 100 en accessibilité, bonnes pratiques et SEO sur les pages du site.
-  - Performance (mobile simulé, build servi en local le 28/12/2026) : 99 ou 100 sur les pages vitrine, entre 64 et 72 sur le configurateur, à cause du poids et du calcul de la 3D.
+  - Performance (mobile simulé, build servi en local) : 99 ou 100 sur les pages vitrine. Sur le configurateur, médiane de 72 sur 5 passages le 29/12/2026, à cause du poids et du calcul de la 3D. Le score varie d'un passage à l'autre, ici de 67 à 75.
 
 ## Limites connues
 
