@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './home.css';
 
 /* Polices variables hébergées dans le projet (licences à côté des fichiers) : aucun appel à Google Fonts.
    Un seul fichier par police, limité aux caractères latins. */

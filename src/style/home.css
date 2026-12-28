@@ -1,0 +1,313 @@
+/* ------------------------------------------------------------------
+   Accueil : grande image du haut, vue éclatée et banc d'essai
+   (le reste de la page est en utilitaires Tailwind)
+   ------------------------------------------------------------------ */
+
+/* --- Premier écran ------------------------------------------------ */
+.hero {
+  position: relative;
+  overflow-x: clip;
+}
+
+.hero-image img {
+  width: 100%;
+  height: auto;
+}
+
+@media (width >= 62rem) {
+  .hero {
+    --image: clamp(72rem, 100vw, 115rem);
+    height: min(100svh - 4rem, 58.75rem);
+    min-height: calc(19.5rem + 0.32 * var(--image)); /* écran peu haut : le clavier reste sous les boutons */
+  }
+
+  /* Le clavier dépasse un peu sous le premier écran, pour inviter à défiler */
+  .hero-image {
+    position: absolute;
+    right: max(-3rem, calc(50% - 56.25rem));
+    bottom: -6.5rem;
+    width: var(--image);
+  }
+}
+
+/* --- Vue éclatée --------------------------------------------------
+   --lift  : hauteur de levée d'une couche, en nombre de fois sa propre hauteur
+   --total : levée de la couche du haut, pour garder l'ensemble cadré
+   --zoom  : sur mobile, le clavier peu démonté est affiché plus grand
+   ------------------------------------------------------------------ */
+.exploded {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  padding-top: 4.5rem;
+}
+
+.exploded-scene {
+  --total: 0;
+  --zoom: 1.2;
+  --drop: 3.5rem;
+  position: sticky;
+  top: 4rem;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  height: 40svh;
+  margin: 1rem -1rem 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.exploded-stack {
+  position: relative;
+  width: min(80vw, calc((40svh - 1.5rem) / 1.11));
+  height: max-content;
+  transform: translateY(calc(var(--drop) + var(--total) * var(--zoom) * 100%)) scale(var(--zoom));
+  transform-origin: top;
+  transition: transform 0.7s var(--ease);
+}
+
+.exploded-layer {
+  --lift: 0;
+  transform: translateY(calc(var(--lift) * -100%));
+  transition: transform 0.7s var(--ease);
+}
+
+.exploded-layer:not(:first-child) {
+  position: absolute;
+  inset: 0;
+}
+
+.exploded-layer img {
+  width: 100%;
+  height: auto;
+  transition: filter 0.4s;
+}
+
+.exploded-layer span {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 42%;
+  color: var(--ink-muted);
+}
+
+[data-step='1'] {
+  --total: 0.56;
+  --drop: 2.25rem;
+  [data-layer='keycaps'] {
+    --lift: 0.56;
+  }
+}
+
+[data-step='2'] {
+  --total: 1.12;
+  --zoom: 1.12;
+  --drop: 1.25rem;
+  [data-layer='keycaps'] {
+    --lift: 1.12;
+  }
+  [data-layer='switchs'] {
+    --lift: 0.56;
+  }
+}
+
+[data-step='3'],
+[data-step='4'] {
+  --total: 1.66;
+  --zoom: 1;
+  --drop: 0.75rem;
+  [data-layer='keycaps'] {
+    --lift: 1.66;
+  }
+  [data-layer='switchs'] {
+    --lift: 1.12;
+  }
+  [data-layer='plaque'] {
+    --lift: 0.56;
+  }
+}
+
+/* La pièce dont on parle garde ses couleurs, les autres s'effacent.
+   Un filtre plutôt qu'une transparence : les couches encore empilées restent opaques. */
+[data-step='1'] [data-layer]:not([data-layer='keycaps']) img,
+[data-step='2'] [data-layer]:not([data-layer='switchs']) img,
+[data-step='3'] [data-layer]:not([data-layer='plaque']) img,
+[data-step='4'] [data-layer]:not([data-layer='boitier']) img {
+  filter: brightness(0.42) saturate(0.6);
+  [data-theme='light'] & {
+    filter: contrast(0.22) brightness(1.6) saturate(0.7);
+  }
+}
+
+.exploded-steps {
+  > li {
+    min-height: 54svh;
+    padding: 2rem 0;
+  }
+  h3 {
+    font: 600 1.625rem/1.25 var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+}
+
+@media (width < 62rem) {
+  /* Le focus ne finit pas caché sous l'image collante */
+  html:has(.exploded) {
+    scroll-padding-top: calc(4rem + 40svh + 1rem);
+  }
+}
+
+@media (width >= 62rem) {
+  .exploded {
+    display: grid;
+    grid-template: auto 1fr / 5fr 8fr;
+    column-gap: 3rem;
+    padding-top: 11rem;
+  }
+
+  /* Titre et première étape forment un seul bloc, centré quand l'image se fixe */
+  .exploded-title {
+    padding-top: max(2rem, 18svh);
+  }
+
+  .exploded-scene {
+    grid-area: 1 / 2 / 3 / 3;
+    align-items: center;
+    align-self: start;
+    height: calc(100svh - 4rem);
+    margin: 0;
+    border: 0;
+    background: none;
+  }
+
+  .exploded-stack {
+    width: min(100%, calc((100svh - 9rem) / 0.98));
+    transform: translateY(calc(var(--total) * 50%));
+  }
+
+  .exploded-layer img {
+    width: 88%;
+    margin-left: 12%;
+  }
+
+  .exploded-layer span {
+    display: block;
+    opacity: 0;
+    transition:
+      opacity 0.3s,
+      color 0.3s;
+  }
+
+  [data-step='1'] [data-layer='keycaps'] span,
+  [data-step='2'] :is([data-layer='keycaps'], [data-layer='switchs']) span,
+  :is([data-step='3'], [data-step='4']) span {
+    opacity: 1;
+  }
+
+  [data-step='1'] [data-layer='keycaps'] span,
+  [data-step='2'] [data-layer='switchs'] span,
+  [data-step='3'] [data-layer='plaque'] span,
+  [data-step='4'] [data-layer='boitier'] span {
+    color: var(--molten);
+  }
+
+  .exploded-steps {
+    > li {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 84svh;
+    }
+    > li:first-child {
+      justify-content: flex-start;
+      min-height: 60svh;
+      padding-top: 3rem;
+    }
+    h3 {
+      font-size: 2rem;
+    }
+  }
+}
+
+/* Version sans animation : clavier démonté d'emblée, toutes les couches nommées, rien ne bouge */
+@media (prefers-reduced-motion: reduce) {
+  .exploded-scene {
+    position: static;
+    align-items: flex-end;
+    height: auto;
+    border: 0;
+  }
+
+  .exploded-stack {
+    --label: 18%;
+    width: min(100% - 2rem, 30rem);
+    transform: none;
+  }
+
+  /* Réserve la hauteur des trois couches levées (1,66 fois une image de 1468 × 612) */
+  .exploded-stack::before {
+    content: '';
+    display: block;
+    width: calc(100% - var(--label));
+    aspect-ratio: 1468 / 1016;
+  }
+
+  .exploded-layer {
+    &:not(:first-child) {
+      inset: auto 0 0;
+    }
+    &[data-layer='keycaps'] {
+      --lift: 1.66;
+    }
+    &[data-layer='switchs'] {
+      --lift: 1.12;
+    }
+    &[data-layer='plaque'] {
+      --lift: 0.56;
+    }
+    img {
+      width: calc(100% - var(--label));
+      margin-left: var(--label);
+      filter: none !important;
+    }
+    span {
+      display: block;
+      color: var(--ink-muted) !important;
+      opacity: 1 !important;
+    }
+  }
+
+  .exploded-steps > li {
+    min-height: 0 !important;
+    padding: 2rem 0 !important;
+  }
+
+  .exploded-steps > li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  @media (width >= 62rem) {
+    .exploded-title {
+      padding-top: 0;
+    }
+
+    .exploded-scene {
+      position: sticky;
+      top: 7rem;
+    }
+
+    .exploded-stack {
+      --label: 12%;
+      width: min(100%, 42.5rem);
+    }
+  }
+}
+
+/* --- Banc d'essai -------------------------------------------------- */
+/* Au doigt : on peut faire défiler la page depuis un switch, et un appui long ne sélectionne rien */
+.bench-button {
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}

@@ -17,7 +17,8 @@ Projet fictif de site vitrine. Site 100 % front-end, sans back-end.
   - **Son des switchs** : en tapant sur son vrai clavier (ou en cliquant une touche), la touche s'enfonce en 3D de la course réelle du switch et on entend son bruit. Bouton pour couper le son.
   - Prix calculé en direct, avec le détail.
   - Tourner et zoomer à la souris, au doigt ou avec des boutons.
-- **Vitrine** : accueil, modèles prêts à configurer, à propos, contact (formulaire simulé), déclaration d'accessibilité.
+- **Accueil** : le clavier se démonte couche par couche au défilement, avec le prix de chaque pièce, et un banc d'essai fait entendre les quatre switchs. Tout est affiché d'emblée si l'appareil demande moins d'animations.
+- **Vitrine** : modèles prêts à configurer, à propos, contact (formulaire simulé), déclaration d'accessibilité.
 - **Responsive** de 360 à 1920 px. Sur mobile, l'aperçu 3D reste visible au-dessus des options.
 
 ## Technologies
@@ -100,5 +101,5 @@ Le site est servi sous `/keyforge/`. Après le build, `scripts/static-pages.js` 
 ## Ressources
 
 - Polices : Space Grotesk, Inter et JetBrains Mono (licence SIL Open Font License), hébergées dans `public/assets/fonts/` avec leurs licences : aucun appel à un serveur extérieur.
-- Logo, textes et image d'accueil : créés pour le projet. L'image d'accueil est un rendu du configurateur.
+- Logo, textes et image d'accueil : créés pour le projet. Les images d'accueil sont des rendus 3D du modèle Forge Classic, à partir de la même géométrie que le configurateur.
 - KeyForge est une marque fictive. Les prix sont indicatifs et aucune commande n'est réelle.
