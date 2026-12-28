@@ -9,8 +9,12 @@ const NAV = [
   { to: '/contact', label: 'Contact' },
 ]
 
+// Page active : soulignée, pas seulement d'une autre couleur. NavLink ajoute aussi aria-current="page".
 const navClass = ({ isActive }) =>
-  `rounded-sm px-1 py-2 transition-colors duration-150 ${isActive ? 'text-ink' : 'text-ink-muted hover:text-ink'}`
+  `rounded-sm px-1 py-2 transition-colors duration-150 ${
+    isActive ? 'text-ink underline decoration-molten decoration-2 underline-offset-8' : 'text-ink-muted hover:text-ink'
+  }`
+const navButtonClass = ({ isActive }) => `${btnPrimary} ${isActive ? 'underline decoration-2 underline-offset-4' : ''}`
 
 function Logo() {
   return (
@@ -81,9 +85,9 @@ function Header() {
                 {item.label}
               </NavLink>
             ))}
-            <Link to="/configurateur" className={btnPrimary}>
+            <NavLink to="/configurateur" className={navButtonClass}>
               Configurer
-            </Link>
+            </NavLink>
           </nav>
 
           <ThemeToggle />
@@ -126,9 +130,9 @@ function Header() {
               </li>
             ))}
           </ul>
-          <Link to="/configurateur" className={`${btnPrimary} w-full`}>
+          <NavLink to="/configurateur" className={(state) => `${navButtonClass(state)} w-full`}>
             Configurer mon clavier
-          </Link>
+          </NavLink>
         </nav>
       )}
     </header>
