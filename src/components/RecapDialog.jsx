@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import catalog from '../data/catalog.json'
 import KeyboardThumb from './KeyboardThumb'
 import { computePrice, formatPrice } from '../lib/price'
-import { saveConfig } from '../lib/savedConfig'
+import { saveConfig, saveMessage } from '../lib/savedConfig'
 import { btnPrimary } from '../lib/ui'
 
 const findName = (list, key, value) => list.find((item) => item[key] === value).name
@@ -89,10 +89,7 @@ export default function RecapDialog({ config, onClose }) {
           Total <span className="font-mono text-2xl font-semibold text-molten">{formatPrice(total)}</span>
         </p>
         <p className="mt-4 text-sm text-ink-muted">
-          {saved
-            ? 'Ce clavier est enregistré dans ce navigateur : vous le retrouverez à votre prochaine visite.'
-            : 'Votre navigateur bloque l’enregistrement : ce clavier sera perdu si vous fermez ou rechargez la page.'}{' '}
-          KeyForge est une marque fictive, rien n’est commandé.
+          {saveMessage(saved)} KeyForge est une marque fictive, rien n’est commandé.
         </p>
         <button type="button" onClick={() => ref.current.close()} className={`${btnPrimary} mt-6 w-full`}>
           Revenir au configurateur

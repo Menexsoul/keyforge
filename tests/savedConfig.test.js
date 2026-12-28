@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { beforeEach, test } from 'node:test'
 import presets from '../src/data/presets.json' with { type: 'json' }
-import { pickConfig } from '../src/lib/savedConfig.js'
+import { pickConfig, saveConfig, saveMessage } from '../src/lib/savedConfig.js'
 
 const KEY = 'keyforge-config'
 const preset = (id) => presets.find((p) => p.id === id)
@@ -101,4 +101,22 @@ test('stockage bloqué ou plein : le configurateur marche quand même', async ()
     store.getState().applyPreset(preset('sauge'))
     assert.deepEqual(configOf(store), pickConfig(preset('sauge')), name)
   }
+})
+
+test('le récapitulatif annonce « enregistré » seulement si la sauvegarde a réussi', () => {
+  assert.equal(saveConfig(DEFAULTS), true)
+  assert.match(saveMessage(true), /est enregistré dans ce navigateur/)
+
+  const failures = {
+    'accès interdit': { get: refused },
+    'stockage plein': { value: { ...working, setItem: refused } },
+    'écriture ignorée sans erreur': { value: { getItem: () => null, setItem: () => {} } },
+    'stockage absent': { value: undefined },
+  }
+  for (const [name, storage] of Object.entries(failures)) {
+    useStorage(storage)
+    assert.equal(saveConfig(DEFAULTS), false, name)
+  }
+  assert.match(saveMessage(false), /n’a pas pu être enregistré/)
+  assert.doesNotMatch(saveMessage(false), /est enregistré/)
 })

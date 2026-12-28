@@ -39,12 +39,22 @@ export function loadConfig(defaults) {
   return config
 }
 
-/** Enregistre la configuration. Renvoie false si le navigateur refuse (stockage bloqué ou plein). */
+/**
+ * Enregistre la configuration, puis la relit pour être sûr qu'elle y est.
+ * Renvoie false si le navigateur refuse (stockage bloqué ou plein) ou ignore l'écriture.
+ */
 export function saveConfig(config) {
+  const text = JSON.stringify(pickConfig(config))
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(pickConfig(config)))
-    return true
+    localStorage.setItem(STORAGE_KEY, text)
+    return localStorage.getItem(STORAGE_KEY) === text
   } catch {
     return false
   }
 }
+
+/** Phrase du récapitulatif, selon le résultat de saveConfig. */
+export const saveMessage = (saved) =>
+  saved
+    ? 'Ce clavier est enregistré dans ce navigateur : vous le retrouverez à votre prochaine visite.'
+    : 'Ce clavier n’a pas pu être enregistré dans ce navigateur : il sera perdu si vous fermez ou rechargez la page.'
