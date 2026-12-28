@@ -30,10 +30,10 @@ function Hero() {
       </div>
       {/* Fond transparent : la même image sert aux deux thèmes. Préchargée dans index.html. */}
       <picture className="hero-image">
-        <source media="(width < 62rem)" srcSet={asset('imgs/accueil/hero-mobile.webp')} width="1000" height="900" />
+        <source media="(width < 62rem)" srcSet={asset('imgs/accueil/hero-mobile.webp')} width="1080" height="1080" />
         <img
           src={asset('imgs/accueil/hero.webp')}
-          alt="Clavier 75 % crème et anthracite. La touche Entrée orange est retirée et posée devant : on voit le switch ambré dessous."
+          alt="Clavier 75 % crème et anthracite. La touche Entrée orange est retirée et posée à côté : on voit le switch ambré dessous."
           width="2700"
           height="1300"
           fetchPriority="high"
