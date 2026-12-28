@@ -22,7 +22,8 @@ const CASE_BOTTOM = -0.85
 const CASE_TOP = 0.27 // le cadre cache le bas des touches
 const PLASTIC_REFLECTION = 0.5 // plastique satiné : reflet blanc réduit de moitié, les teintes sombres restent sombres
 const CAP_SHEEN = 0.014 // ce qu'il reste de ce reflet, mesuré puis retiré de la couleur des touches
-const PLASTIC_SHEEN = 0.018 // et du boîtier en polycarbonate
+const CASE_REFLECTION = 0.2 // polycarbonate mat : au-delà, le reflet fait virer le bleu nuit au violet et le noir au brun
+const PLASTIC_SHEEN = 0.007 // même correction que CAP_SHEEN, pour le boîtier en polycarbonate
 const CLOSE_DISTANCE = 15
 const grain = buildGrain()
 const TILT = 0.07 // inclinaison de frappe (radians)
@@ -107,7 +108,7 @@ export default function Keyboard() {
           color={caseTint}
           metalness={caseMaterial.metalness}
           roughness={caseMaterial.roughness}
-          specularIntensity={PLASTIC_REFLECTION}
+          specularIntensity={CASE_REFLECTION}
         />
       </mesh>
 
