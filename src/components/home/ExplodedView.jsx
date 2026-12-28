@@ -118,7 +118,7 @@ function useActiveStep(listRef) {
 
 /**
  * Vue éclatée : le clavier se démonte couche par couche au défilement.
- * Ce sont quatre images superposées, déplacées en CSS (style/home.css) : aucune 3D à charger.
+ * Ce sont quatre images superposées (plus le bord avant du boîtier), déplacées en CSS (style/home.css) : aucune 3D à charger.
  * Si l'appareil demande moins d'animations, tout est démonté d'emblée et rien ne bouge.
  */
 export default function ExplodedView() {
@@ -146,6 +146,10 @@ export default function ExplodedView() {
               <span className="font-mono text-xs font-medium">{l.label}</span>
             </div>
           ))}
+          {/* Bord avant du boîtier : il cache le bas des pièces encore en place, comme sur un vrai clavier */}
+          <div className="exploded-layer" data-layer="rebord">
+            <img src={asset('imgs/accueil/rebord.webp')} alt="" width="1468" height="612" loading="lazy" />
+          </div>
         </div>
       </div>
 

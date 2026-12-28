@@ -90,6 +90,30 @@
   transition: filter 0.4s;
 }
 
+/* Le bord du boîtier passe devant les pièces en place, et derrière celles qui sont levées */
+[data-layer='plaque'] {
+  z-index: 1;
+}
+[data-layer='switchs'] {
+  z-index: 3;
+}
+[data-layer='keycaps'] {
+  z-index: 5;
+}
+[data-layer='rebord'] {
+  z-index: 6;
+  transition: z-index 0.1s linear;
+  [data-step='1'] & {
+    z-index: 4;
+  }
+  [data-step='2'] & {
+    z-index: 2;
+  }
+  :is([data-step='3'], [data-step='4']) & {
+    z-index: 0;
+  }
+}
+
 .exploded-layer span {
   display: none;
   position: absolute;
@@ -139,7 +163,7 @@
 [data-step='1'] [data-layer]:not([data-layer='keycaps']) img,
 [data-step='2'] [data-layer]:not([data-layer='switchs']) img,
 [data-step='3'] [data-layer]:not([data-layer='plaque']) img,
-[data-step='4'] [data-layer]:not([data-layer='boitier']) img {
+[data-step='4'] [data-layer]:not([data-layer='boitier'], [data-layer='rebord']) img {
   filter: brightness(0.42) saturate(0.6);
   [data-theme='light'] & {
     filter: contrast(0.22) brightness(1.6) saturate(0.7);
@@ -272,6 +296,9 @@
     }
     &[data-layer='plaque'] {
       --lift: 0.56;
+    }
+    &[data-layer='rebord'] {
+      z-index: 0;
     }
     img {
       width: calc(100% - var(--label));
