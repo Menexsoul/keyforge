@@ -129,7 +129,7 @@ export default function Scene() {
         {/* Studio : pièce gris clair et boîtes à lumière, pour des reflets doux sur le métal */}
         <Environment resolution={128} environmentIntensity={0.93}>
           <color attach="background" args={['#6d7075']} />
-          <Lightformer form="rect" intensity={3} position={[-3, 9, -5]} scale={[16, 6, 1]} target={[0, 0, 0]} />
+          <Lightformer form="rect" intensity={1.7} position={[-3, 9, -5]} scale={[20, 8, 1]} target={[0, 0, 0]} />
           <Lightformer form="rect" intensity={1.6} position={[-10, 3, 3]} scale={[8, 5, 1]} target={[0, 0, 0]} />
           <Lightformer form="rect" intensity={1.2} position={[10, 4, 2]} scale={[8, 5, 1]} target={[0, 0, 0]} />
           <Lightformer form="rect" intensity={1.12} position={[0, -7, 8]} scale={[60, 20, 1]} target={[0, 0, 0]} />

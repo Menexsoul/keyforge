@@ -114,7 +114,8 @@ export default function Keyboard() {
       {/* Plaque, visible entre les touches */}
       <mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[width + 0.2, depth + 0.2]} />
-        <meshStandardMaterial color="#1d1f22" metalness={0.5} roughness={0.55} />
+        {/* Même type de matière que le boîtier : un programme graphique de moins à préparer au démarrage */}
+        <meshPhysicalMaterial color="#1d1f22" metalness={0.5} roughness={0.55} />
       </mesh>
 
       {/* Toutes les keycaps : un seul objet */}
