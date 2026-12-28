@@ -11,7 +11,10 @@ const VALUES = [
     title: 'Un prix transparent',
     text: 'Le total se met à jour à chaque clic, et son détail est toujours consultable.',
   },
-  { title: 'Fait pour durer', text: 'Boîtiers en aluminium, keycaps PBT qui ne brillent pas, switchs remplaçables.' },
+  {
+    title: 'Fait pour durer',
+    text: 'Boîtiers en aluminium, keycaps PBT qui résistent à la brillance, switchs remplaçables.',
+  },
 ]
 
 const STACK = [
