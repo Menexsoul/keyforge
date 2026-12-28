@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { usePageTitle } from '../lib/usePageTitle'
+import { usePageMeta } from '../lib/usePageMeta'
 import { btnPrimary } from '../lib/ui'
 
 const SUBJECTS = ['Question sur un modèle', 'Conseil pour choisir un switch', 'Suivi de commande', 'Autre']
@@ -38,7 +38,7 @@ function Field({ id, label, error, children }) {
 }
 
 export default function Contact() {
-  usePageTitle('Contact')
+  usePageMeta('contact')
   const [values, setValues] = useState(EMPTY)
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)

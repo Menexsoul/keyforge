@@ -2,11 +2,11 @@ import { Link } from 'react-router'
 import presets from '../data/presets.json'
 import PresetCard from '../components/PresetCard'
 import { btnPrimary } from '../lib/ui'
-import { usePageTitle } from '../lib/usePageTitle'
+import { usePageMeta } from '../lib/usePageMeta'
 import { useConfig } from '../store/useConfig'
 
 export default function Keyboards() {
-  usePageTitle('Modèles')
+  usePageMeta('claviers')
   const reset = useConfig((s) => s.reset)
   return (
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">

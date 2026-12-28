@@ -1,9 +1,9 @@
 import { Link } from 'react-router'
 import { btnPrimary } from '../lib/ui'
-import { usePageTitle } from '../lib/usePageTitle'
+import { usePageMeta } from '../lib/usePageMeta'
 
 export default function NotFound() {
-  usePageTitle('Page introuvable')
+  usePageMeta(null)
   return (
     <div className="mx-auto max-w-xl px-4 py-24 text-center">
       <p className="font-mono text-sm text-molten">Erreur 404</p>

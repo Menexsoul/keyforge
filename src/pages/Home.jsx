@@ -3,7 +3,7 @@ import presets from '../data/presets.json'
 import catalog from '../data/catalog.json'
 import PresetCard from '../components/PresetCard'
 import { btnPrimary, btnSecondary } from '../lib/ui'
-import { usePageTitle } from '../lib/usePageTitle'
+import { usePageMeta } from '../lib/usePageMeta'
 import { useTheme } from '../store/useTheme'
 
 const STEPS = [
@@ -28,7 +28,7 @@ const FACTS = [
 ]
 
 export default function Home() {
-  usePageTitle(null)
+  usePageMeta('')
   const theme = useTheme((s) => s.theme) // image d'accueil assortie au thème
   return (
     <>

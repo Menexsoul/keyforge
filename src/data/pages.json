@@ -1,8 +1,32 @@
 [
-  { "path": "" },
-  { "path": "claviers" },
-  { "path": "configurateur" },
-  { "path": "a-propos" },
-  { "path": "contact" },
-  { "path": "accessibilite" }
+  {
+    "path": "",
+    "title": "KeyForge — Claviers mécaniques sur mesure",
+    "description": "Composez votre clavier mécanique dans un configurateur 3D : format, boîtier, keycaps et switchs, avec le prix à chaque choix."
+  },
+  {
+    "path": "claviers",
+    "title": "Modèles — KeyForge",
+    "description": "Six claviers mécaniques à personnaliser, du 60 % compact au 100 % avec pavé numérique, avec leur prix détaillé."
+  },
+  {
+    "path": "configurateur",
+    "title": "Configurateur — KeyForge",
+    "description": "Choisissez format, matières, couleurs et switchs. Le clavier change en 3D, et vous entendez chaque switch en tapant."
+  },
+  {
+    "path": "a-propos",
+    "title": "À propos — KeyForge",
+    "description": "KeyForge est un projet fictif de site vitrine : ce qui le guide, et les technologies utilisées pour le construire."
+  },
+  {
+    "path": "contact",
+    "title": "Contact — KeyForge",
+    "description": "Le formulaire de contact de démonstration de KeyForge. Aucun message n'est envoyé ni enregistré."
+  },
+  {
+    "path": "accessibilite",
+    "title": "Accessibilité — KeyForge",
+    "description": "Déclaration d'accessibilité de KeyForge : état de conformité, tests réalisés et limites connues."
+  }
 ]

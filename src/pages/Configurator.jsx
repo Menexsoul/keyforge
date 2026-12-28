@@ -3,7 +3,7 @@ import ErrorBoundary from '../components/ErrorBoundary'
 import FlatPreview from '../components/FlatPreview'
 import Scene from '../components/three/Scene'
 import ConfigPanel from '../components/ConfigPanel'
-import { usePageTitle } from '../lib/usePageTitle'
+import { usePageMeta } from '../lib/usePageMeta'
 import { hasWebGL } from '../lib/webgl'
 
 /**
@@ -13,7 +13,7 @@ import { hasWebGL } from '../lib/webgl'
  * Desktop : aperçu sur 2 colonnes, panneau à droite avec son propre défilement.
  */
 export default function Configurator() {
-  usePageTitle('Configurateur')
+  usePageMeta('configurateur')
   const [canUse3D] = useState(hasWebGL)
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-4 p-4 lg:h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,1fr)_24rem] 2xl:grid-cols-[minmax(0,2fr)_minmax(24rem,1fr)]">

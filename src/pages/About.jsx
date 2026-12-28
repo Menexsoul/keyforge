@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { btnPrimary } from '../lib/ui'
-import { usePageTitle } from '../lib/usePageTitle'
+import { usePageMeta } from '../lib/usePageMeta'
 
 const VALUES = [
   {
@@ -23,7 +23,7 @@ const STACK = [
 ]
 
 export default function About() {
-  usePageTitle('À propos')
+  usePageMeta('a-propos')
   return (
     <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
       <p className="label text-molten">À propos</p>

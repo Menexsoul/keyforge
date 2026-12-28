@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { usePageTitle } from '../lib/usePageTitle'
+import { usePageMeta } from '../lib/usePageMeta'
 
 const TESTS = [
   [
@@ -19,7 +19,7 @@ const KNOWN_LIMITS = [
 ]
 
 export default function Accessibility() {
-  usePageTitle('Accessibilité')
+  usePageMeta('accessibilite')
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
       <p className="label text-molten">Accessibilité</p>

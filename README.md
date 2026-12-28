@@ -64,7 +64,7 @@ src/
   pages/              une page par route
   store/              configuration en cours (Zustand)
   style/style.css     thème de la charte graphique (couleurs, polices)
-scripts/              création d'un fichier HTML par page pour GitHub Pages
+scripts/              création d’un fichier HTML par page, avec ses balises de partage
 ```
 
 ## Choix techniques
