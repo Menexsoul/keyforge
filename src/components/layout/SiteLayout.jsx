@@ -195,11 +195,6 @@ function Footer() {
                 Contact
               </Link>
             </li>
-            <li>
-              <Link to="/accessibilite" className="inline-block py-1 hover:text-molten">
-                Accessibilité : partiellement conforme
-              </Link>
-            </li>
           </ul>
         </div>
       </div>

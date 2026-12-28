@@ -5,7 +5,6 @@ import Home from './pages/Home'
 import Keyboards from './pages/Keyboards'
 import About from './pages/About'
 import Contact from './pages/Contact'
-import Accessibility from './pages/Accessibility'
 import LazyConfigurator from './pages/LazyConfigurator'
 import NotFound from './pages/NotFound'
 import { loadConfigurator } from './lib/loadConfigurator'
@@ -30,7 +29,6 @@ export default function App() {
         <Route path="configurateur" element={<LazyConfigurator />} />
         <Route path="a-propos" element={<About />} />
         <Route path="contact" element={<Contact />} />
-        <Route path="accessibilite" element={<Accessibility />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

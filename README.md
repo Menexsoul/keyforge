@@ -20,7 +20,7 @@ Projet fictif de site vitrine. Site 100 % front-end, sans back-end.
   - Configuration enregistrée dans le navigateur : on la retrouve après un rechargement ou à la visite suivante.
   - Tourner et zoomer à la souris, au doigt ou avec des boutons.
 - **Accueil** : le clavier se démonte couche par couche au défilement, avec le prix de chaque pièce, et un banc d'essai fait entendre les quatre switchs. Tout est affiché d'emblée si l'appareil demande moins d'animations.
-- **Vitrine** : modèles prêts à configurer, à propos, contact (formulaire simulé), déclaration d'accessibilité.
+- **Vitrine** : modèles prêts à configurer, à propos, contact (formulaire simulé).
 - **Responsive** de 360 à 1920 px. Sur mobile, l'aperçu 3D reste visible au-dessus des options.
 
 ## Technologies
