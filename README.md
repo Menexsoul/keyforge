@@ -45,7 +45,7 @@ npm run dev        # serveur de développement : http://localhost:5173
 | Commande               | Rôle                                        |
 | ---------------------- | ------------------------------------------- |
 | `npm run build`        | Version de production dans `dist/`          |
-| `npm run preview`      | Sert la version de production en local      |
+| `npm run preview`      | Sert le build en local, sous `/keyforge/`   |
 | `npm run lint`         | Vérifie le code (oxlint)                    |
 | `npm run format`       | Met en forme le code (Prettier)             |
 | `npm run format:check` | Vérifie la mise en forme sans rien modifier |
