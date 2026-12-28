@@ -87,14 +87,18 @@ scripts/              création d’un fichier HTML par page, avec ses balises d
   - Des boutons remplacent le glisser pour tourner et zoomer la 3D.
   - Le focus reste visible et les animations sont réduites si le système le demande.
 - **Lighthouse** : 100 en accessibilité, bonnes pratiques et SEO sur les pages du site.
-  - Performance (mobile simulé, build servi en local le 28/12/2026) : 100 sur les pages vitrine, entre 64 et 72 sur le configurateur, à cause du poids et du calcul de la 3D.
+  - Performance (mobile simulé, build servi en local le 28/12/2026) : 99 ou 100 sur les pages vitrine, entre 64 et 72 sur le configurateur, à cause du poids et du calcul de la 3D.
+
+## Limites connues
+
+- **Téléphone à l'horizontale** : dans le configurateur, l'aperçu 3D et le prix prennent presque toute la hauteur. En 640 × 360, il reste environ 13 % de l'écran pour les options à l'arrivée. Mieux vaut tenir le téléphone à la verticale.
 
 ## Déploiement
 
 Chaque envoi sur la branche `main` lance le workflow `.github/workflows/deploy.yml` :
 
 1. installation des dépendances ;
-2. vérification du code et test du prix ;
+2. vérification du code, tests du prix et de la sauvegarde ;
 3. build ;
 4. publication sur GitHub Pages.
 
