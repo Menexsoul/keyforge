@@ -1,4 +1,3 @@
-import { Link } from 'react-router'
 import { usePageMeta } from '../lib/usePageMeta'
 
 const TESTS = [
@@ -10,7 +9,7 @@ const TESTS = [
     'Navigation au clavier seul',
     'Tous les choix du configurateur, les boutons de la vue 3D et le formulaire sont utilisables sans souris',
   ],
-  ['Affichage', 'Largeurs de 390 à 1920 px, sans défilement horizontal'],
+  ['Affichage', 'Largeurs de 360 à 1920 px, sans défilement horizontal'],
 ]
 
 const KNOWN_LIMITS = [
@@ -43,7 +42,7 @@ export default function Accessibility() {
         <h2 id="evaluation" className="font-display text-2xl font-semibold">
           Évaluation réalisée
         </h2>
-        <p className="mt-4 text-ink-muted">Évaluation interne, le 11 décembre 2026.</p>
+        <p className="mt-4 text-ink-muted">Évaluation interne, le 11 décembre 2026, mise à jour le 28 décembre 2026.</p>
         <dl className="mt-6 divide-y divide-line rounded-lg border border-line">
           {TESTS.map(([tool, result]) => (
             <div key={tool} className="grid gap-1 p-4 sm:grid-cols-[1fr_2fr] sm:gap-4">
@@ -89,11 +88,12 @@ export default function Accessibility() {
           Signaler un problème
         </h2>
         <p className="mt-4 text-ink-muted">
-          Si vous ne parvenez pas à accéder à un contenu ou à une fonction, écrivez-nous depuis la{' '}
-          <Link to="/contact" className="text-molten underline">
-            page Contact
-          </Link>
-          . Si vous n’obtenez pas de réponse satisfaisante, vous pouvez saisir le Défenseur des droits.
+          Si vous ne parvenez pas à accéder à un contenu ou à une fonction, signalez-le sur{' '}
+          <a href="https://github.com/Menexsoul/keyforge/issues" className="text-molten underline">
+            la page GitHub du projet
+          </a>{' '}
+          (un compte GitHub gratuit est nécessaire). Si vous n’obtenez pas de réponse satisfaisante, vous pouvez saisir
+          le Défenseur des droits.
         </p>
       </section>
     </div>
