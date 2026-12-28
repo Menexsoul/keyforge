@@ -72,12 +72,12 @@ function DevStats() {
 
 /**
  * Marge de recadrage selon la forme de l'aperçu : serrée sur grand écran large,
- * plus lâche sur mobile (aperçu étroit) pour que le clavier ne soit pas rogné.
+ * plus lâche sur mobile (aperçu étroit) pour que ni le clavier ni son ombre ne soient rognés.
  */
 function FittedBounds({ children }) {
   const { width, height } = useThree((s) => s.size)
   const aspect = width / height
-  const margin = aspect >= 1.6 ? 0.72 : aspect >= 1.1 ? 0.88 : 1.05
+  const margin = aspect >= 1.6 ? 0.8 : aspect >= 1.1 ? 0.97 : 1.1
   return (
     <Bounds fit clip observe margin={margin}>
       {children}
@@ -94,6 +94,7 @@ export default function Scene() {
   return (
     <div className="relative h-full">
       <Canvas
+        className="mask-x-from-95%" // l'ombre s'estompe sur les côtés au lieu d'être coupée net
         shadows="percentage"
         frameloop="demand" // une image n'est calculée que si quelque chose change
         dpr={[1, 1.75]} // plafonné : au-delà, coût GPU élevé pour un gain invisible
@@ -126,6 +127,8 @@ export default function Scene() {
             rotation-y={-Math.PI / 2}
             scale={[6, 1.5, 1]}
           />
+          {/* Devant et en contrebas : vu de haut, l'avant du boîtier reflète cette zone. Sans elle, il sort noir. */}
+          <Lightformer form="rect" intensity={2} position={[0, -6, 9]} scale={[24, 9, 1]} target={[0, 0, 0]} />
           <Lightformer form="circle" intensity={1.5} position={[0, 10, 0]} rotation-x={Math.PI / 2} scale={4} />
         </Environment>
 
@@ -137,7 +140,7 @@ export default function Scene() {
           </FittedBounds>
         </Suspense>
 
-        <ContactShadows position={[0, -1.25, 0]} opacity={0.55} scale={34} blur={2.6} far={4} />
+        <ContactShadows position={[0, -1.25, 0]} opacity={0.55} scale={34} blur={2.2} far={4} />
 
         <OrbitControls
           makeDefault
