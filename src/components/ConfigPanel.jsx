@@ -72,7 +72,7 @@ function Swatches({ name, legend, options, value, onChange }) {
             />
             <span
               aria-hidden="true"
-              className="block size-8 rounded-sm border border-line transition-shadow duration-150 hover:ring-1 hover:ring-ink-muted peer-checked:ring-2 peer-checked:ring-molten peer-checked:ring-offset-2 peer-checked:ring-offset-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-molten"
+              className="block size-8 rounded-sm border border-line-strong transition-shadow duration-150 hover:ring-1 hover:ring-ink-muted peer-checked:ring-2 peer-checked:ring-molten peer-checked:ring-offset-2 peer-checked:ring-offset-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-molten"
               style={{ backgroundColor: o.hex }}
             />
             <span className="sr-only">{o.name}</span>

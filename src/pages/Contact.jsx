@@ -18,7 +18,7 @@ function validate(values) {
 
 const inputClass = (hasError) =>
   `mt-2 block w-full rounded-md border bg-surface px-3 py-2.5 text-ink placeholder:text-ink-muted ${
-    hasError ? 'border-danger' : 'border-line'
+    hasError ? 'border-danger' : 'border-line-strong'
   }`
 
 function Field({ id, label, error, children }) {
