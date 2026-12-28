@@ -1,5 +1,5 @@
-import layouts from '../data/layouts.json'
-import catalog from '../data/catalog.json'
+import layouts from '../data/layouts.json' with { type: 'json' }
+import catalog from '../data/catalog.json' with { type: 'json' }
 
 const byId = (list, id) => list.find((item) => item.id === id)
 

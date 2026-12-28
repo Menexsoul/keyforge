@@ -46,6 +46,7 @@ npm run dev        # serveur de développement : http://localhost:5173
 | ---------------------- | ------------------------------------------- |
 | `npm run build`        | Version de production dans `dist/`          |
 | `npm run preview`      | Sert le build en local, sous `/keyforge/`   |
+| `npm test`             | Vérifie le calcul du prix                   |
 | `npm run lint`         | Vérifie le code (oxlint)                    |
 | `npm run format`       | Met en forme le code (Prettier)             |
 | `npm run format:check` | Vérifie la mise en forme sans rien modifier |
@@ -65,6 +66,7 @@ src/
   pages/              une page par route
   store/              configuration en cours (Zustand)
   style/style.css     thème de la charte graphique (couleurs, polices)
+tests/                test automatique du calcul du prix
 scripts/              création d’un fichier HTML par page, avec ses balises de partage
 ```
 
@@ -88,7 +90,7 @@ scripts/              création d’un fichier HTML par page, avec ses balises d
 Chaque envoi sur la branche `main` lance le workflow `.github/workflows/deploy.yml` :
 
 1. installation des dépendances ;
-2. vérification du code ;
+2. vérification du code et test du prix ;
 3. build ;
 4. publication sur GitHub Pages.
 
