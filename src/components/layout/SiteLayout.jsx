@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { btnPrimary } from '../../lib/ui'
 import { useTheme } from '../../store/useTheme'
@@ -67,6 +67,19 @@ function ThemeToggle() {
 
 function Header() {
   const [open, setOpen] = useState(false)
+  const menuButton = useRef(null)
+
+  // Échap referme le menu mobile et rend le focus au bouton qui l'a ouvert.
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (e) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      menuButton.current.focus()
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [open])
 
   // Le menu mobile se referme dès qu'on choisit un lien.
   const closeOnLink = (e) => {
@@ -99,6 +112,7 @@ function Header() {
           <ThemeToggle />
 
           <button
+            ref={menuButton}
             type="button"
             className="grid size-11 place-items-center rounded-md border border-line md:hidden"
             aria-expanded={open}
