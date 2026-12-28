@@ -30,7 +30,7 @@ function pageTags({ path, title, description }) {
     `<meta property="og:image" content="${SITE_URL}assets/imgs/partage.jpg">`,
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
-    '<meta property="og:image:alt" content="Clavier KeyForge 75 % crème et anthracite, touches Échap et Entrée orange">',
+    '<meta property="og:image:alt" content="Clavier KeyForge 75 % crème et anthracite, touche Entrée orange retirée : le switch est visible">',
     '<meta name="twitter:card" content="summary_large_image">',
   ]
 }
