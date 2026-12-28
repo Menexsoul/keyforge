@@ -3,9 +3,11 @@ import presets from '../data/presets.json'
 import PresetCard from '../components/PresetCard'
 import { btnPrimary } from '../lib/ui'
 import { usePageTitle } from '../lib/usePageTitle'
+import { useConfig } from '../store/useConfig'
 
 export default function Keyboards() {
   usePageTitle('Modèles')
+  const reset = useConfig((s) => s.reset)
   return (
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
       <p className="label text-molten">Modèles</p>
@@ -26,7 +28,7 @@ export default function Keyboards() {
       <div className="mt-16 rounded-lg border border-line bg-surface p-8 text-center">
         <h2 className="font-display text-2xl font-semibold">Aucun ne vous ressemble ?</h2>
         <p className="mt-2 text-ink-muted">Partez d’une page blanche et composez le vôtre.</p>
-        <Link to="/configurateur" className={`${btnPrimary} mt-6`}>
+        <Link to="/configurateur" onClick={reset} className={`${btnPrimary} mt-6`}>
           Configurer de zéro
         </Link>
       </div>

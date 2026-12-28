@@ -1,10 +1,7 @@
 import { create } from 'zustand'
 
-/**
- * Configuration du clavier : une seule source de vérité,
- * lue par la scène 3D, le panneau d'options et (plus tard) le prix.
- */
-export const useConfig = create((set) => ({
+/** Configuration de départ : celle d'une première visite, et de « Configurer de zéro ». */
+const DEFAULTS = {
   layoutId: '75',
   caseMaterial: 'alu',
   caseColor: '#3a3f47',
@@ -15,6 +12,14 @@ export const useConfig = create((set) => ({
     accent: '#ff5a1f',
   },
   switchId: 'anvil',
+}
+
+/**
+ * Configuration du clavier : une seule source de vérité,
+ * lue par la scène 3D, le panneau d'options et le prix.
+ */
+export const useConfig = create((set) => ({
+  ...DEFAULTS,
   soundOn: true, // son des switchs (bouton dans l'aperçu 3D)
 
   setLayout: (layoutId) => set({ layoutId }),
@@ -23,6 +28,8 @@ export const useConfig = create((set) => ({
   setKeycapMaterial: (keycapMaterial) => set({ keycapMaterial }),
   setSwitch: (switchId) => set({ switchId }),
   toggleSound: () => set((state) => ({ soundOn: !state.soundOn })),
+  /** Repart de la configuration de départ (le choix du son est gardé). */
+  reset: () => set(DEFAULTS),
   /** Charge un modèle prédéfini (page Claviers) avant d'ouvrir le configurateur. */
   applyPreset: ({ layoutId, caseMaterial, caseColor, keycapMaterial, colors, switchId }) =>
     set({ layoutId, caseMaterial, caseColor, keycapMaterial, colors: { ...colors }, switchId }),
