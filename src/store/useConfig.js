@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { loadConfig, saveConfig } from '../lib/savedConfig.js'
 
 /** Configuration de départ : celle d'une première visite, et de « Configurer de zéro ». */
 const DEFAULTS = {
@@ -17,9 +18,10 @@ const DEFAULTS = {
 /**
  * Configuration du clavier : une seule source de vérité,
  * lue par la scène 3D, le panneau d'options et le prix.
+ * Au démarrage, on reprend celle enregistrée dans le navigateur.
  */
 export const useConfig = create((set) => ({
-  ...DEFAULTS,
+  ...loadConfig(DEFAULTS),
   soundOn: true, // son des switchs (bouton dans l'aperçu 3D)
 
   setLayout: (layoutId) => set({ layoutId }),
@@ -35,3 +37,6 @@ export const useConfig = create((set) => ({
     set({ layoutId, caseMaterial, caseColor, keycapMaterial, colors: { ...colors }, switchId }),
   setZoneColor: (zone, color) => set((state) => ({ colors: { ...state.colors, [zone]: color } })),
 }))
+
+// Chaque changement est enregistré aussitôt : un choix, un modèle ou « Configurer de zéro » remplace le précédent.
+useConfig.subscribe(saveConfig)

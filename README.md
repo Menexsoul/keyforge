@@ -16,6 +16,7 @@ Projet fictif de site vitrine. Site 100 % front-end, sans back-end.
   - Switchs linéaire, tactile ou clicky, avec leur fiche technique.
   - **Son des switchs** : en tapant sur son vrai clavier (ou en cliquant une touche), la touche s'enfonce en 3D de la course réelle du switch et on entend son bruit. Bouton pour couper le son.
   - Prix calculé en direct, avec le détail.
+  - Configuration enregistrée dans le navigateur : on la retrouve après un rechargement ou à la visite suivante.
   - Tourner et zoomer à la souris, au doigt ou avec des boutons.
 - **Accueil** : le clavier se démonte couche par couche au défilement, avec le prix de chaque pièce, et un banc d'essai fait entendre les quatre switchs. Tout est affiché d'emblée si l'appareil demande moins d'animations.
 - **Vitrine** : modèles prêts à configurer, à propos, contact (formulaire simulé), déclaration d'accessibilité.
@@ -47,7 +48,7 @@ npm run dev        # serveur de développement : http://localhost:5173
 | ---------------------- | ------------------------------------------- |
 | `npm run build`        | Version de production dans `dist/`          |
 | `npm run preview`      | Sert le build en local, sous `/keyforge/`   |
-| `npm test`             | Vérifie le calcul du prix                   |
+| `npm test`             | Vérifie le prix et la sauvegarde            |
 | `npm run lint`         | Vérifie le code (oxlint)                    |
 | `npm run format`       | Met en forme le code (Prettier)             |
 | `npm run format:check` | Vérifie la mise en forme sans rien modifier |
@@ -67,7 +68,7 @@ src/
   pages/              une page par route
   store/              configuration en cours (Zustand)
   style/style.css     thème de la charte graphique (couleurs, polices)
-tests/                test automatique du calcul du prix
+tests/                tests automatiques du prix et de la sauvegarde
 scripts/              création d’un fichier HTML par page, avec ses balises de partage
 ```
 
