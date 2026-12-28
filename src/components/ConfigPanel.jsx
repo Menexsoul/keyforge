@@ -157,11 +157,7 @@ export default function ConfigPanel() {
       <div className="flex flex-col gap-6 p-4 lg:min-h-0 lg:gap-8 lg:p-6 lg:flex-1 lg:overflow-y-auto">
         {/* Mobile : titre et format sur une seule ligne quand la place le permet */}
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 lg:block">
-          <p className="label hidden text-molten lg:block">Configurateur</p>
-          <h1
-            id="titre-configurateur"
-            className="font-display text-xl font-semibold tracking-tight lg:mt-1 lg:text-3xl"
-          >
+          <h1 id="titre-configurateur" className="font-display text-xl font-semibold tracking-tight lg:text-3xl">
             Forgez votre clavier
           </h1>
           <p className="font-mono text-xs text-ink-muted lg:mt-2 lg:text-sm">
