@@ -4,6 +4,8 @@ import catalog from '../data/catalog.json'
 import { useConfig } from '../store/useConfig'
 import { computePrice, formatPrice } from '../lib/price'
 import { previewSwitch } from '../lib/switchSound'
+import { btnPrimary } from '../lib/ui'
+import RecapDialog from './RecapDialog'
 
 // Ordre explicite : JS trie les clés numériques ("60", "75", "100") avant "tkl".
 const FORMATS = ['60', '75', 'tkl', '100'].map((id) => layouts[id])
@@ -93,16 +95,17 @@ function Section({ id, title, children }) {
 }
 
 /**
- * Pied de panneau : prix toujours visible + récapitulatif dépliable.
+ * Pied de panneau : prix toujours visible, détail dépliable et bouton « Terminer » (récapitulatif final).
  * Sur ordinateur il est hors de la zone qui défile ; sur mobile il reste collé en bas de l'écran.
  */
 function PriceFooter({ config }) {
   const [open, setOpen] = useState(false)
+  const [finished, setFinished] = useState(false)
   const { lines, total } = computePrice(config)
   return (
     <div className="sticky bottom-0 rounded-b-lg border-t border-line bg-surface px-6 py-4 lg:static">
       {open && (
-        <dl id="recap" className="mb-4 space-y-2 text-sm">
+        <dl id="detail-prix" className="mb-4 space-y-2 text-sm">
           {lines.map((line) => (
             <div key={line.label} className="flex justify-between gap-4">
               <dt>
@@ -115,21 +118,27 @@ function PriceFooter({ config }) {
       )}
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="label text-ink-muted">Total</p>
+          <p className="flex items-center gap-2">
+            <span className="label text-ink-muted">Total</span>
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls="detail-prix"
+              onClick={() => setOpen((v) => !v)}
+              className="min-h-6 text-xs text-ink underline decoration-ink-muted underline-offset-4 hover:decoration-ink"
+            >
+              {open ? 'Masquer le détail' : 'Voir le détail'}
+            </button>
+          </p>
           <p className="font-mono text-2xl font-semibold text-molten" aria-live="polite">
             {formatPrice(total)}
           </p>
         </div>
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls="recap"
-          onClick={() => setOpen((v) => !v)}
-          className="h-11 rounded-md border border-line px-4 text-sm whitespace-nowrap hover:bg-surface-raised"
-        >
-          {open ? 'Masquer le détail' : 'Voir le détail'}
+        <button type="button" aria-haspopup="dialog" onClick={() => setFinished(true)} className={btnPrimary}>
+          Terminer
         </button>
       </div>
+      {finished && <RecapDialog config={config} onClose={() => setFinished(false)} />}
     </div>
   )
 }

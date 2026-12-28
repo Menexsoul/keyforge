@@ -16,6 +16,7 @@ Projet fictif de site vitrine. Site 100 % front-end, sans back-end.
   - Switchs linéaire, tactile ou clicky, avec leur fiche technique.
   - **Son des switchs** : en tapant sur son vrai clavier (ou en cliquant une touche), la touche s'enfonce en 3D de la course réelle du switch et on entend son bruit. Bouton pour couper le son.
   - Prix calculé en direct, avec le détail.
+  - Récapitulatif final : aperçu, pièces, couleurs et total.
   - Configuration enregistrée dans le navigateur : on la retrouve après un rechargement ou à la visite suivante.
   - Tourner et zoomer à la souris, au doigt ou avec des boutons.
 - **Accueil** : le clavier se démonte couche par couche au défilement, avec le prix de chaque pièce, et un banc d'essai fait entendre les quatre switchs. Tout est affiché d'emblée si l'appareil demande moins d'animations.

@@ -43,6 +43,7 @@
   --surface: #17191c;
   --surface-raised: #21242a;
   --line: #2c3036;
+  --line-strong: #6f757e; /* contours utiles (champs, pastilles) : au moins 3:1 sur les fonds */
   --steel: #3a3f47;
   --ink: #f2efea;
   --ink-muted: #a3a29e;
@@ -61,6 +62,7 @@
   --surface: #ffffff;
   --surface-raised: #ece9e3;
   --line: #dad6cf;
+  --line-strong: #85817a;
   --steel: #3a3f47;
   --ink: #16171a;
   --ink-muted: #5e5c58;
@@ -79,6 +81,7 @@
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-steel: var(--steel);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);

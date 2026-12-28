@@ -81,7 +81,7 @@ export function useKeyPresses({ keys, caps, legends, invalidate }) {
       held.clear()
     }
     const onKeyDown = (e) => {
-      if (isTextField(e.target)) return
+      if (isTextField(e.target) || document.querySelector('dialog[open]')) return // récapitulatif ouvert : clavier 3D au repos
       const silent = SILENT_KEYS.has(e.code)
       if ((e.ctrlKey || e.altKey || e.metaKey) && !silent) return // raccourci (Ctrl + C…) : ce n'est pas de la frappe
       if (SCROLL_KEYS.has(e.code) && e.target === document.body) e.preventDefault()
