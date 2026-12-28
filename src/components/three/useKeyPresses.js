@@ -20,6 +20,19 @@ const SCROLL_KEYS = new Set([
   'End',
 ])
 
+// Touches qui servent à naviguer ou à lancer un raccourci : elles s'enfoncent en 3D, mais sans bruit
+const SILENT_KEYS = new Set([
+  'Tab',
+  'ShiftLeft',
+  'ShiftRight',
+  'ControlLeft',
+  'ControlRight',
+  'AltLeft',
+  'AltRight',
+  'MetaLeft',
+  'MetaRight',
+])
+
 /** Pendant la saisie d'un texte, on laisse le clavier tranquille. */
 const isTextField = (el) => el?.closest?.('input:not([type="radio"]), textarea, select, [contenteditable="true"]')
 
@@ -29,34 +42,34 @@ const isTextField = (el) => el?.closest?.('input:not([type="radio"]), textarea, 
  * Renvoie le gestionnaire de clic à poser sur le mesh des keycaps.
  */
 export function useKeyPresses({ keys, caps, legends, invalidate }) {
-  const pressed = useRef(new Map()) // index de touche -> déplacement appliqué
+  const pressed = useRef(new Map()) // index de touche -> { dy : déplacement appliqué, silent }
 
   const press = useCallback(
-    (index) => {
+    (index, silent = false) => {
       if (index < 0 || pressed.current.has(index)) return
       const { switchId, soundOn } = useConfig.getState()
       const travel = catalog.switches.find((s) => s.id === switchId).travel
       const dy = -travel / MM_PER_UNIT
       offsetKey(caps, index, dy)
       offsetKey(legends, index, dy)
-      pressed.current.set(index, dy)
+      pressed.current.set(index, { dy, silent })
       invalidate()
       const key = keys[index]
-      if (soundOn) playSwitch(switchId, 'down', { big: key.w >= 2 || key.h >= 2 })
+      if (soundOn && !silent) playSwitch(switchId, 'down', { big: key.w >= 2 || key.h >= 2 })
     },
     [keys, caps, legends, invalidate],
   )
 
   const release = useCallback(
     (index) => {
-      const dy = pressed.current.get(index)
-      if (dy === undefined) return
-      offsetKey(caps, index, -dy)
-      offsetKey(legends, index, -dy)
+      const key = pressed.current.get(index)
+      if (!key) return
+      offsetKey(caps, index, -key.dy)
+      offsetKey(legends, index, -key.dy)
       pressed.current.delete(index)
       invalidate()
       const { switchId, soundOn } = useConfig.getState()
-      if (soundOn) playSwitch(switchId, 'up')
+      if (soundOn && !key.silent) playSwitch(switchId, 'up')
     },
     [caps, legends, invalidate],
   )
@@ -69,12 +82,14 @@ export function useKeyPresses({ keys, caps, legends, invalidate }) {
     }
     const onKeyDown = (e) => {
       if (isTextField(e.target)) return
+      const silent = SILENT_KEYS.has(e.code)
+      if ((e.ctrlKey || e.altKey || e.metaKey) && !silent) return // raccourci (Ctrl + C…) : ce n'est pas de la frappe
       if (SCROLL_KEYS.has(e.code) && e.target === document.body) e.preventDefault()
       if (e.repeat) return // touche maintenue : une seule frappe
       const index = findKeyIndex(keys, e.code)
       if (index < 0) return
       held.set(e.code, index)
-      press(index)
+      press(index, silent)
     }
     const onKeyUp = (e) => {
       if (!held.has(e.code)) return
