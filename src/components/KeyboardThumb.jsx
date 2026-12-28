@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useId, useMemo } from 'react'
 import layouts from '../data/layouts.json'
 import { buildKeys } from '../lib/layoutKeys'
 
@@ -11,6 +11,7 @@ const GAP = 0.1
  */
 export default function KeyboardThumb({ layoutId, caseColor, colors, className = '' }) {
   const { keys, width, depth } = useMemo(() => buildKeys(layouts[layoutId]), [layoutId])
+  const shadeId = useId() // plusieurs vignettes par page : chaque dégradé a son propre id
   const vbW = width + PAD * 2
   const vbH = depth + PAD * 2
 
@@ -22,9 +23,9 @@ export default function KeyboardThumb({ layoutId, caseColor, colors, className =
       aria-label={`Clavier ${layouts[layoutId].name}`}
     >
       <rect width={vbW} height={vbH} rx={0.35} fill={caseColor} />
-      <rect width={vbW} height={vbH} rx={0.35} fill="url(#thumb-shade)" />
+      <rect width={vbW} height={vbH} rx={0.35} fill={`url(#${shadeId})`} />
       <defs>
-        <linearGradient id="thumb-shade" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={shadeId} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#fff" stopOpacity="0.12" />
           <stop offset="1" stopColor="#000" stopOpacity="0.25" />
         </linearGradient>
