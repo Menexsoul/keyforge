@@ -85,7 +85,7 @@ function Swatches({ name, legend, options, value, onChange }) {
 
 function Section({ id, title, children }) {
   return (
-    <section aria-labelledby={id} className="space-y-4">
+    <section aria-labelledby={id} className="space-y-3 lg:space-y-4">
       <h2 id={id} className="label text-ink-muted">
         {title}
       </h2>
@@ -103,7 +103,7 @@ function PriceFooter({ config }) {
   const [finished, setFinished] = useState(false)
   const { lines, total } = computePrice(config)
   return (
-    <div className="sticky bottom-0 rounded-b-lg border-t border-line bg-surface px-6 py-4 lg:static">
+    <div className="sticky bottom-0 rounded-b-lg border-t border-line bg-surface px-4 py-3 lg:static lg:px-6 lg:py-4">
       {open && (
         <dl id="detail-prix" className="mb-4 space-y-2 text-sm">
           {lines.map((line) => (
@@ -154,13 +154,17 @@ export default function ConfigPanel() {
       onSubmit={(e) => e.preventDefault()}
       className="flex min-h-0 flex-col rounded-lg border border-line bg-surface"
     >
-      <div className="flex flex-col gap-8 p-6 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
-        <div>
-          <p className="label text-molten">Configurateur</p>
-          <h1 id="titre-configurateur" className="mt-1 font-display text-3xl font-semibold tracking-tight">
+      <div className="flex flex-col gap-6 p-4 lg:min-h-0 lg:gap-8 lg:p-6 lg:flex-1 lg:overflow-y-auto">
+        {/* Mobile : titre et format sur une seule ligne quand la place le permet */}
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 lg:block">
+          <p className="label hidden text-molten lg:block">Configurateur</p>
+          <h1
+            id="titre-configurateur"
+            className="font-display text-xl font-semibold tracking-tight lg:mt-1 lg:text-3xl"
+          >
             Forgez votre clavier
           </h1>
-          <p className="mt-2 font-mono text-sm text-ink-muted">
+          <p className="font-mono text-xs text-ink-muted lg:mt-2 lg:text-sm">
             {layout.name} · {layout.keyCount} touches
           </p>
         </div>
@@ -174,7 +178,7 @@ export default function ConfigPanel() {
             onChange={config.setLayout}
             render={(f) => (
               <>
-                <span className="flex items-baseline justify-between">
+                <span className="flex flex-wrap items-baseline justify-between gap-x-2">
                   <span className="font-display text-lg font-semibold whitespace-nowrap">{f.name}</span>
                   <span className="font-mono text-xs text-ink-muted">{formatPrice(f.basePrice)}</span>
                 </span>

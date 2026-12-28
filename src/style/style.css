@@ -121,11 +121,24 @@
     scroll-padding-top: 5rem;
   }
 
-  /* Configurateur mobile : aperçu 3D collé en haut et prix collé en bas */
+  /* Configurateur mobile : aperçu 3D collé en haut et prix collé en bas.
+     --retrait : partie vide au-dessus du clavier, qui passe sous l'en-tête quand on défile.
+     Un simple décalage du point d'accroche : la 3D n'est ni redimensionnée ni recalculée. */
   @media (width < 62rem) {
     html:has(#apercu-3d) {
-      scroll-padding-top: calc(4rem + 42svh + 1rem);
-      scroll-padding-bottom: 7rem;
+      --apercu: max(34svh, 9.5rem);
+      --retrait: 0px;
+      scroll-padding-top: calc(5rem + var(--apercu) - var(--retrait));
+      scroll-padding-bottom: 6rem;
+    }
+
+    html:has(#apercu-3d canvas) {
+      --retrait: calc(var(--apercu) * 0.26);
+    }
+
+    #apercu-3d {
+      top: calc(4rem - var(--retrait));
+      height: var(--apercu);
     }
   }
 
