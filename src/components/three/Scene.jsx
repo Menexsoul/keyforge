@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
 import { Bounds, ContactShadows, Environment, Lightformer, OrbitControls, useBounds } from '@react-three/drei'
 import { Vector3 } from 'three'
@@ -58,7 +58,7 @@ const VIEW_BUTTONS = [
   { label: 'Tourner vers la droite', icon: '↻', run: (v) => v.rotate(Math.PI / 8) },
   { label: 'Zoomer', icon: '+', run: (v) => v.zoom(0.85) },
   { label: 'Dézoomer', icon: '−', run: (v) => v.zoom(1.18) },
-  { label: 'Recentrer la vue', icon: '⌖', run: (v) => v.reset() },
+  { label: 'Recentrer la vue', icon: '⌖', run: (v) => v.reset(), recentre: true },
 ]
 
 /** En développement : expose le moteur de rendu pour mesurer (draw calls, triangles). */
@@ -91,45 +91,48 @@ function FittedBounds({ children }) {
  */
 export default function Scene() {
   const viewRef = useRef(null)
+  const layoutId = useConfig((s) => s.layoutId)
+  // Le conseil « Glissez pour tourner » disparaît dès qu'on tourne ou zoome, et revient avec « Recentrer ».
+  const [moved, setMoved] = useState(false)
+  const handling = useRef(false) // vrai pendant un geste (la caméra bouge aussi seule, à l'arrivée)
   return (
     <div className="relative h-full">
       <Canvas
         className="mask-x-from-95%" // l'ombre s'estompe sur les côtés au lieu d'être coupée net
         shadows="percentage"
+        flat // pas de correction de tons : les couleurs restent celles des pastilles
         frameloop="demand" // une image n'est calculée que si quelque chose change
         dpr={[1, 1.75]} // plafonné : au-delà, coût GPU élevé pour un gain invisible
         camera={{ position: [0, 13, 17], fov: 32 }}
         gl={{ antialias: true, alpha: true }}
       >
         <DevStats />
-        <ambientLight intensity={0.25} />
+        {/* Lumière principale à l'arrière gauche : les dessus prennent la lumière, les flancs face à nous restent dans l'ombre */}
         <directionalLight
-          position={[6, 12, 6]}
-          intensity={1.6}
+          position={[-7, 14, -4]}
+          intensity={1.5}
+          color="#fff6ea"
           castShadow
-          shadow-mapSize={[2048, 2048]}
+          shadow-mapSize={[1024, 1024]}
           shadow-camera-left={-14}
           shadow-camera-right={14}
           shadow-camera-top={9}
           shadow-camera-bottom={-9}
           shadow-bias={-0.0004}
+          shadow-normalBias={0.02}
+          shadow-radius={3}
         />
 
-        {/* Studio : softboxes virtuelles qui donnent les reflets sur le métal */}
-        <Environment resolution={256}>
-          <Lightformer form="rect" intensity={2.2} position={[0, 6, -6]} scale={[14, 4, 1]} />
-          <Lightformer form="rect" intensity={1.2} position={[-8, 3, 2]} rotation-y={Math.PI / 2} scale={[8, 3, 1]} />
-          <Lightformer
-            form="rect"
-            intensity={0.8}
-            color="#ff5a1f"
-            position={[8, 2, 0]}
-            rotation-y={-Math.PI / 2}
-            scale={[6, 1.5, 1]}
-          />
-          {/* Devant et en contrebas : vu de haut, l'avant du boîtier reflète cette zone. Sans elle, il sort noir. */}
-          <Lightformer form="rect" intensity={2} position={[0, -6, 9]} scale={[24, 9, 1]} target={[0, 0, 0]} />
-          <Lightformer form="circle" intensity={1.5} position={[0, 10, 0]} rotation-x={Math.PI / 2} scale={4} />
+        {/* Lumière de face, basse : éclaire l'avant du boîtier sans aplatir les dessus */}
+        <directionalLight position={[2, 1.5, 12]} intensity={0.25} />
+
+        {/* Studio : pièce gris clair et boîtes à lumière, pour des reflets doux sur le métal */}
+        <Environment resolution={128} environmentIntensity={0.93}>
+          <color attach="background" args={['#6d7075']} />
+          <Lightformer form="rect" intensity={3} position={[-3, 9, -5]} scale={[16, 6, 1]} target={[0, 0, 0]} />
+          <Lightformer form="rect" intensity={1.6} position={[-10, 3, 3]} scale={[8, 5, 1]} target={[0, 0, 0]} />
+          <Lightformer form="rect" intensity={1.2} position={[10, 4, 2]} scale={[8, 5, 1]} target={[0, 0, 0]} />
+          <Lightformer form="rect" intensity={1.12} position={[0, -7, 8]} scale={[60, 20, 1]} target={[0, 0, 0]} />
         </Environment>
 
         <Suspense fallback={null}>
@@ -140,10 +143,21 @@ export default function Scene() {
           </FittedBounds>
         </Suspense>
 
-        <ContactShadows position={[0, -1.25, 0]} opacity={0.55} scale={34} blur={2.2} far={4} />
+        <ContactShadows
+          key={layoutId}
+          frames={1}
+          position={[0, -1.25, 0]}
+          opacity={0.7}
+          scale={34}
+          blur={1.7}
+          far={3}
+        />
 
         <OrbitControls
           makeDefault
+          onStart={() => (handling.current = true)}
+          onChange={() => handling.current && setMoved(true)}
+          onEnd={() => (handling.current = false)}
           enablePan={false}
           minDistance={8}
           maxDistance={32}
@@ -154,7 +168,7 @@ export default function Scene() {
 
       {/* Alternative au glisser et au pincement (WCAG 2.5.1 et 2.5.7) : tout se fait aussi au clavier */}
       <div className="absolute inset-x-0 bottom-2 flex flex-wrap items-center justify-center gap-2 px-2">
-        <p className="hidden text-xs text-ink-muted sm:block">
+        <p className={`hidden text-xs text-ink-muted sm:block ${moved ? 'invisible' : ''}`}>
           Glissez pour tourner · tapez sur votre clavier pour entendre le switch
         </p>
         <div className="flex gap-1 rounded-md border border-line bg-surface/90 p-1 backdrop-blur">
@@ -164,7 +178,11 @@ export default function Scene() {
               type="button"
               aria-label={b.label}
               title={b.label}
-              onClick={() => viewRef.current && b.run(viewRef.current)}
+              onClick={() => {
+                if (!viewRef.current) return
+                b.run(viewRef.current)
+                setMoved(!b.recentre)
+              }}
               className="grid size-11 place-items-center rounded-sm text-lg hover:bg-surface-raised"
             >
               <span aria-hidden="true">{b.icon}</span>

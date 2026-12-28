@@ -1,17 +1,30 @@
-import { useEffect, useLayoutEffect, useMemo } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { useThree } from '@react-three/fiber'
-import { RoundedBox } from '@react-three/drei'
 import { Color } from 'three'
 import layouts from '../../data/layouts.json'
 import catalog from '../../data/catalog.json'
 import { useConfig } from '../../store/useConfig'
 import { buildKeys } from '../../lib/layoutKeys'
-import { buildCapsGeometry, buildLegendAtlas, buildLegendsGeometry, paintZones } from './keyboardMeshes'
+import {
+  buildCapsGeometry,
+  buildCaseGeometry,
+  buildGrain,
+  buildLegendAtlas,
+  buildLegendsGeometry,
+  paintZones,
+  withoutSheen,
+} from './keyboardMeshes'
 import { useKeyPresses } from './useKeyPresses'
 
 // Dimensions en unités de touche (1u = une touche standard ≈ 19 mm)
 const CASE_PADDING = 0.45
-const CASE_HEIGHT = 0.9
+const CASE_BOTTOM = -0.85
+const CASE_TOP = 0.27 // le cadre cache le bas des touches
+const PLASTIC_REFLECTION = 0.5 // plastique satiné : reflet blanc réduit de moitié, les teintes sombres restent sombres
+const CAP_SHEEN = 0.014 // ce qu'il reste de ce reflet, mesuré puis retiré de la couleur des touches
+const PLASTIC_SHEEN = 0.018 // et du boîtier en polycarbonate
+const CLOSE_DISTANCE = 15
+const grain = buildGrain()
 const TILT = 0.07 // inclinaison de frappe (radians)
 
 /** Légende foncée sur keycap claire, et inversement. */
@@ -34,8 +47,23 @@ export default function Keyboard() {
   // Rendu à la demande : on signale chaque modification faite hors de React.
   const invalidate = useThree((s) => s.invalidate)
 
+  const caseTint = useMemo(
+    () => withoutSheen(new Color(caseColor), caseMaterial.metalness ? 0 : PLASTIC_SHEEN),
+    [caseColor, caseMaterial],
+  )
+
+  // Le grain ne se voit que de près : on l'ajoute au premier zoom, le démarrage reste léger.
+  const controls = useThree((s) => s.controls)
+  const [close, setClose] = useState(false)
+  useEffect(() => {
+    if (!controls || close) return
+    const check = () => controls.getDistance() < CLOSE_DISTANCE && setClose(true)
+    controls.addEventListener('change', check)
+    return () => controls.removeEventListener('change', check)
+  }, [controls, close])
+
   // Reconstruit seulement quand le format change.
-  const { keys, width, depth, caps, legends, atlas } = useMemo(() => {
+  const { keys, width, depth, caps, legends, atlas, frame } = useMemo(() => {
     const { keys, width, depth } = buildKeys(layouts[layoutId])
     const labels = [...new Set(keys.map((k) => k.label).filter(Boolean))]
     const atlas = buildLegendAtlas(labels, invalidate)
@@ -44,6 +72,7 @@ export default function Keyboard() {
       width,
       depth,
       atlas,
+      frame: buildCaseGeometry(width, depth, { padding: CASE_PADDING, bottom: CASE_BOTTOM, top: CASE_TOP }),
       caps: buildCapsGeometry(keys, width, depth),
       legends: buildLegendsGeometry(keys, width, depth, atlas),
     }
@@ -55,16 +84,17 @@ export default function Keyboard() {
   // Libère la mémoire GPU de l'ancien format.
   useEffect(
     () => () => {
+      frame.dispose()
       caps.dispose()
       legends.dispose()
       atlas.texture.dispose()
     },
-    [caps, legends, atlas],
+    [caps, legends, atlas, frame],
   )
 
   // Changer une couleur repeint les sommets, sans rien reconstruire.
   useLayoutEffect(() => {
-    paintZones(caps, (zone) => colors[zone])
+    paintZones(caps, (zone) => colors[zone], CAP_SHEEN)
     paintZones(legends, (zone) => legendColor(colors[zone]))
     invalidate()
   }, [caps, legends, colors, invalidate])
@@ -72,26 +102,32 @@ export default function Keyboard() {
   return (
     <group rotation={[TILT, 0, 0]}>
       {/* Boîtier */}
-      <RoundedBox
-        args={[width + CASE_PADDING * 2, CASE_HEIGHT, depth + CASE_PADDING * 2]}
-        radius={0.22}
-        smoothness={6}
-        position={[0, -CASE_HEIGHT / 2 + 0.05, 0]}
-        castShadow
-        receiveShadow
-      >
-        <meshStandardMaterial color={caseColor} metalness={caseMaterial.metalness} roughness={caseMaterial.roughness} />
-      </RoundedBox>
+      <mesh geometry={frame} castShadow receiveShadow>
+        <meshPhysicalMaterial
+          color={caseTint}
+          metalness={caseMaterial.metalness}
+          roughness={caseMaterial.roughness}
+          specularIntensity={PLASTIC_REFLECTION}
+        />
+      </mesh>
 
       {/* Plaque, visible entre les touches */}
-      <mesh position={[0, 0.06, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[width + 0.1, depth + 0.1]} />
-        <meshStandardMaterial color="#121315" metalness={0.6} roughness={0.5} />
+      <mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[width + 0.2, depth + 0.2]} />
+        <meshStandardMaterial color="#1d1f22" metalness={0.5} roughness={0.55} />
       </mesh>
 
       {/* Toutes les keycaps : un seul objet */}
       <mesh geometry={caps} castShadow receiveShadow onPointerDown={onCapPointerDown}>
-        <meshStandardMaterial vertexColors roughness={keycapMaterial.roughness} metalness={0} />
+        <meshPhysicalMaterial
+          key={`${keycapMaterialId}-${close}`}
+          vertexColors
+          specularIntensity={PLASTIC_REFLECTION}
+          roughness={keycapMaterial.roughness}
+          metalness={0}
+          normalMap={close && keycapMaterialId === 'pbt' ? grain : null}
+          normalScale={[0.55, 0.55]}
+        />
       </mesh>
 
       {/* Toutes les légendes : un seul objet, l'atlas sert de masque */}
