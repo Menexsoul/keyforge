@@ -1,6 +1,10 @@
+import { useState } from 'react'
+import ErrorBoundary from '../components/ErrorBoundary'
+import FlatPreview from '../components/FlatPreview'
 import Scene from '../components/three/Scene'
 import ConfigPanel from '../components/ConfigPanel'
 import { usePageTitle } from '../lib/usePageTitle'
+import { hasWebGL } from '../lib/webgl'
 
 /**
  * Page du configurateur, chargée à la demande (React.lazy) :
@@ -10,6 +14,7 @@ import { usePageTitle } from '../lib/usePageTitle'
  */
 export default function Configurator() {
   usePageTitle('Configurateur')
+  const [canUse3D] = useState(hasWebGL)
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-4 p-4 lg:h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,1fr)_24rem] 2xl:grid-cols-[minmax(0,2fr)_minmax(24rem,1fr)]">
       <section
@@ -17,7 +22,13 @@ export default function Configurator() {
         aria-label="Aperçu 3D du clavier"
         className="sticky top-16 z-10 h-[42svh] rounded-lg bg-bg lg:static lg:h-auto lg:min-h-0"
       >
-        <Scene />
+        {canUse3D ? (
+          <ErrorBoundary fallback={<FlatPreview />}>
+            <Scene />
+          </ErrorBoundary>
+        ) : (
+          <FlatPreview />
+        )}
       </section>
       <ConfigPanel />
     </div>
