@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { usePageMeta } from '../lib/usePageMeta'
+import { useEffect, useRef, useState } from 'react'
+import { focusHeading, usePageMeta } from '../lib/usePageMeta'
 import { btnPrimary } from '../lib/ui'
 
 const SUBJECTS = ['Question sur un modèle', 'Conseil pour choisir un switch', 'Autre']
@@ -42,6 +42,14 @@ export default function Contact() {
   const [values, setValues] = useState(EMPTY)
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
+  const wasSent = useRef(false)
+
+  // Le formulaire laisse place à la confirmation, et inversement : le focus suit.
+  useEffect(() => {
+    if (sent) focusHeading('#confirmation')
+    else if (wasSent.current) document.getElementById('name').focus()
+    wasSent.current = sent
+  }, [sent])
 
   const update = (e) => setValues((v) => ({ ...v, [e.target.name]: e.target.value }))
 
@@ -78,8 +86,10 @@ export default function Contact() {
       </div>
 
       {sent ? (
-        <div role="status" className="self-start rounded-lg border border-success p-8">
-          <h2 className="font-display text-2xl font-semibold">Formulaire bien rempli</h2>
+        <div className="self-start rounded-lg border border-success p-8">
+          <h2 id="confirmation" className="font-display text-2xl font-semibold">
+            Formulaire bien rempli
+          </h2>
           <p className="mt-2 text-ink-muted">
             Sur un vrai site, votre message partirait maintenant. Ici, rien n’a été envoyé ni enregistré.
           </p>

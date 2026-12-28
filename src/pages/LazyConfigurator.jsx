@@ -1,7 +1,8 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import ErrorBoundary from '../components/ErrorBoundary'
 import { btnPrimary } from '../lib/ui'
 import { loadConfigurator } from '../lib/loadConfigurator'
+import { focusHeading } from '../lib/usePageMeta'
 
 function Loading() {
   return (
@@ -22,6 +23,8 @@ async function isServerReachable() {
 
 function LoadError({ onLoaded }) {
   const [status, setStatus] = useState('idle') // idle | loading | offline
+
+  useEffect(() => focusHeading(), [])
 
   const retry = async () => {
     setStatus('loading')

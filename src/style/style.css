@@ -141,6 +141,11 @@
     outline-offset: 2px;
   }
 
+  /* Titres qui reçoivent le focus par le code : ce ne sont pas des commandes, pas de cadre */
+  [tabindex='-1']:focus-visible {
+    outline: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
