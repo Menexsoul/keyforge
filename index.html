@@ -24,12 +24,9 @@
       }
     </script>
     <link rel="icon" type="image/svg+xml" href="/assets/logos/keyforge-mark.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap"
-    >
+    <!-- Polices hébergées dans le projet, demandées tôt pour éviter que le texte bouge -->
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/space-grotesk-latin.woff2" crossorigin>
     <!-- Sur l'accueil, l'image principale est demandée tout de suite (avant le JavaScript) -->
     <script>
       if (location.pathname === '%BASE_URL%') {

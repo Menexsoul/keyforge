@@ -54,6 +54,7 @@ npm run dev        # serveur de développement : http://localhost:5173
 
 ```text
 public/
+  assets/fonts/       polices et leurs licences
   assets/imgs/        images
   assets/logos/       logo et icône
 src/
@@ -95,6 +96,6 @@ Le site est servi sous `/keyforge/`. Après le build, `scripts/static-pages.js` 
 
 ## Ressources
 
-- Polices : Space Grotesk, Inter et JetBrains Mono (Google Fonts, licence SIL Open Font License).
+- Polices : Space Grotesk, Inter et JetBrains Mono (licence SIL Open Font License), hébergées dans `public/assets/fonts/` avec leurs licences : aucun appel à un serveur extérieur.
 - Logo, textes et image d'accueil : créés pour le projet. L'image d'accueil est un rendu du configurateur.
 - KeyForge est une marque fictive. Les prix sont indicatifs et aucune commande n'est réelle.
