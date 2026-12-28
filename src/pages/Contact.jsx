@@ -106,10 +106,12 @@ export default function Contact() {
         </div>
       ) : (
         <form noValidate onSubmit={submit} className="space-y-6 rounded-lg border border-line bg-surface p-6 sm:p-8">
+          <p className="text-sm text-ink-muted">Tous les champs sont obligatoires.</p>
           <Field id="name" label="Nom" error={errors.name}>
             <input
               id="name"
               name="name"
+              required
               autoComplete="name"
               value={values.name}
               onChange={update}
@@ -121,6 +123,7 @@ export default function Contact() {
             <input
               id="email"
               name="email"
+              required
               type="email"
               autoComplete="email"
               value={values.email}
@@ -130,7 +133,15 @@ export default function Contact() {
             />
           </Field>
           <Field id="subject" label="Sujet">
-            <select id="subject" name="subject" value={values.subject} onChange={update} className={inputClass(false)}>
+            {/* aria-required : « required » exigerait un premier choix vide, or un sujet est toujours sélectionné */}
+            <select
+              id="subject"
+              name="subject"
+              aria-required="true"
+              value={values.subject}
+              onChange={update}
+              className={inputClass(false)}
+            >
               {SUBJECTS.map((s) => (
                 <option key={s}>{s}</option>
               ))}
@@ -140,6 +151,7 @@ export default function Contact() {
             <textarea
               id="message"
               name="message"
+              required
               rows={6}
               value={values.message}
               onChange={update}
