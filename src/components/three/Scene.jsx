@@ -3,6 +3,7 @@ import { Canvas, useThree } from '@react-three/fiber'
 import { Bounds, ContactShadows, Environment, Lightformer, OrbitControls, useBounds } from '@react-three/drei'
 import { Vector3 } from 'three'
 import Keyboard from './Keyboard'
+import Snapshot from './Snapshot'
 import SoundToggle from '../SoundToggle'
 import { useConfig } from '../../store/useConfig'
 
@@ -89,7 +90,7 @@ function FittedBounds({ children }) {
  * Scène du configurateur : éclairage studio construit localement
  * (aucun fichier HDRI à télécharger), ombre de contact, caméra orbitale.
  */
-export default function Scene() {
+export default function Scene({ captureRef }) {
   const viewRef = useRef(null)
   const layoutId = useConfig((s) => s.layoutId)
   // Le conseil « Glissez pour tourner » disparaît dès qu'on tourne ou zoome, et revient avec « Recentrer ».
@@ -107,6 +108,7 @@ export default function Scene() {
         gl={{ antialias: true, alpha: true }}
       >
         <DevStats />
+        <Snapshot captureRef={captureRef} />
         {/* Lumière principale à l'arrière gauche : les dessus prennent la lumière, les flancs face à nous restent dans l'ombre */}
         <directionalLight
           position={[-7, 14, -4]}

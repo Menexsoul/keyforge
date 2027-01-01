@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import ErrorBoundary from '../components/ErrorBoundary'
 import FlatPreview from '../components/FlatPreview'
 import Scene from '../components/three/Scene'
@@ -16,6 +16,7 @@ import { hasWebGL } from '../lib/webgl'
 export default function Configurator() {
   usePageMeta('configurateur')
   const [canUse3D] = useState(hasWebGL)
+  const captureRef = useRef(null) // rempli par la scène 3D : photo du clavier pour le récapitulatif
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-4 p-4 lg:h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,1fr)_24rem] 2xl:grid-cols-[minmax(0,2fr)_minmax(24rem,1fr)]">
       <section
@@ -25,13 +26,13 @@ export default function Configurator() {
       >
         {canUse3D ? (
           <ErrorBoundary fallback={<FlatPreview />}>
-            <Scene />
+            <Scene captureRef={captureRef} />
           </ErrorBoundary>
         ) : (
           <FlatPreview />
         )}
       </section>
-      <ConfigPanel />
+      <ConfigPanel captureRef={captureRef} />
     </div>
   )
 }

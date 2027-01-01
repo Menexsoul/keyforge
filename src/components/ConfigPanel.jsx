@@ -98,9 +98,9 @@ function Section({ id, title, children }) {
  * Pied de panneau : prix toujours visible, détail dépliable et bouton « Terminer » (récapitulatif final).
  * Sur ordinateur il est hors de la zone qui défile ; sur mobile il reste collé en bas de l'écran.
  */
-function PriceFooter({ config }) {
+function PriceFooter({ config, captureRef }) {
   const [open, setOpen] = useState(false)
-  const [finished, setFinished] = useState(false)
+  const [recap, setRecap] = useState(null) // null : fermé ; sinon, la photo du clavier (ou son absence)
   const { lines, total } = computePrice(config)
   return (
     <div className="sticky bottom-0 rounded-b-lg border-t border-line bg-surface px-4 py-3 lg:static lg:px-6 lg:py-4">
@@ -134,16 +134,21 @@ function PriceFooter({ config }) {
             {formatPrice(total)}
           </p>
         </div>
-        <button type="button" aria-haspopup="dialog" onClick={() => setFinished(true)} className={btnPrimary}>
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => setRecap({ photo: captureRef.current?.() })}
+          className={btnPrimary}
+        >
           Terminer
         </button>
       </div>
-      {finished && <RecapDialog config={config} onClose={() => setFinished(false)} />}
+      {recap && <RecapDialog config={config} photo={recap.photo} onClose={() => setRecap(null)} />}
     </div>
   )
 }
 
-export default function ConfigPanel() {
+export default function ConfigPanel({ captureRef }) {
   const config = useConfig()
   const { layoutId, caseMaterial, caseColor, keycapMaterial, colors, switchId } = config
   const layout = layouts[layoutId]
@@ -272,7 +277,7 @@ export default function ConfigPanel() {
         </Section>
       </div>
 
-      <PriceFooter config={config} />
+      <PriceFooter config={config} captureRef={captureRef} />
     </form>
   )
 }
