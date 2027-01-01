@@ -14,19 +14,15 @@ import {
   paintZones,
   withoutSheen,
 } from './keyboardMeshes'
+import { CASE_BOTTOM, CASE_PADDING, CASE_TOP, TILT } from './stance'
 import { useKeyPresses } from './useKeyPresses'
 
-// Dimensions en unités de touche (1u = une touche standard ≈ 19 mm)
-const CASE_PADDING = 0.45
-const CASE_BOTTOM = -0.85
-const CASE_TOP = 0.27 // le cadre cache le bas des touches
 const PLASTIC_REFLECTION = 0.5 // plastique satiné : reflet blanc réduit de moitié, les teintes sombres restent sombres
 const CAP_SHEEN = 0.014 // ce qu'il reste de ce reflet, mesuré puis retiré de la couleur des touches
 const CASE_REFLECTION = 0.2 // polycarbonate mat : au-delà, le reflet fait virer le bleu nuit au violet et le noir au brun
 const PLASTIC_SHEEN = 0.007 // même correction que CAP_SHEEN, pour le boîtier en polycarbonate
 const CLOSE_DISTANCE = 15
 const grain = buildGrain()
-const TILT = 0.07 // inclinaison de frappe (radians)
 
 /** Légende foncée sur keycap claire, et inversement. */
 function legendColor(hex) {

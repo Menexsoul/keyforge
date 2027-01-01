@@ -12,7 +12,8 @@ import {
   Shape,
 } from 'three'
 import { mergeGeometries, toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { ROW_PROFILES, dishAt, getKeycapGeometry, topSize } from './keycapGeometry'
+import { ROW_PROFILES, dishAt, getKeycapGeometry, topSize } from './keycapGeometry.js'
+import { CASE_BEVEL } from './stance.js'
 
 /**
  * Optimisation du rendu : au lieu d'un objet 3D par keycap et par légende
@@ -256,7 +257,7 @@ function rounded(target, w, d, r) {
 }
 
 export function buildCaseGeometry(width, depth, { padding, bottom, top }) {
-  const bevel = 0.055
+  const bevel = CASE_BEVEL
   const shape = rounded(new Shape(), width + (padding - bevel) * 2, depth + (padding - bevel) * 2, 0.24)
   shape.holes.push(rounded(new Path(), width + 0.06 + bevel * 2, depth + 0.06 + bevel * 2, 0.1))
   const raw = new ExtrudeGeometry(shape, {

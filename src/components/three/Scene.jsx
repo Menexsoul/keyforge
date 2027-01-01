@@ -1,8 +1,9 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
-import { Bounds, ContactShadows, Environment, Lightformer, OrbitControls, useBounds } from '@react-three/drei'
+import { Bounds, Environment, Lightformer, OrbitControls, useBounds } from '@react-three/drei'
 import { Vector3 } from 'three'
 import CompactFit from './CompactFit'
+import Ground from './Ground'
 import Keyboard from './Keyboard'
 import Snapshot from './Snapshot'
 import SoundToggle from '../SoundToggle'
@@ -92,11 +93,10 @@ function FittedBounds({ compact, children }) {
 
 /**
  * Scène du configurateur : éclairage studio construit localement
- * (aucun fichier HDRI à télécharger), ombre de contact, caméra orbitale.
+ * (aucun fichier HDRI à télécharger), sol avec l'ombre du clavier, caméra orbitale.
  */
 export default function Scene({ captureRef }) {
   const viewRef = useRef(null)
-  const layoutId = useConfig((s) => s.layoutId)
   const compact = useMediaQuery('(width < 62rem)')
   const compactReset = useRef(null)
   // Le conseil « Glissez pour tourner » disparaît dès qu'on tourne ou zoome, et revient avec « Recentrer ».
@@ -151,15 +151,7 @@ export default function Scene({ captureRef }) {
           </FittedBounds>
         </Suspense>
 
-        <ContactShadows
-          key={layoutId}
-          frames={1}
-          position={[0, -1.25, 0]}
-          opacity={0.7}
-          scale={34}
-          blur={1.7}
-          far={3}
-        />
+        <Ground />
 
         <OrbitControls
           makeDefault

@@ -6,21 +6,21 @@ import { fitDistance } from './framing'
 const WIDTH = 1200 // pixels : net sur un écran de téléphone comme sur un grand écran
 const FOV = 24
 const DIRECTION = new Vector3(-0.3, 1, 0.95) // de trois quarts, d'assez haut pour lire les touches
-const MARGIN = 0.03 // autour du clavier (1 = hauteur de l'image avant découpe)
-const SHADOW = 0.1 // en plus, dessous, pour que l'ombre ne soit pas coupée
+const SHADOW = 1.5 // largeur d'ombre gardée autour du clavier, en unités de touche
 
-/** Ne garde de l'image que le rectangle occupé par le clavier. Renvoie ses proportions (largeur / hauteur). */
+/** Ne garde de l'image que le rectangle occupé par le clavier et son ombre. Renvoie ses proportions (largeur / hauteur). */
 function cropTo(box, camera) {
   camera.updateMatrixWorld()
   const seen = new Box2()
-  for (const x of [box.min.x, box.max.x])
-    for (const y of [box.min.y, box.max.y])
-      for (const z of [box.min.z, box.max.z]) {
+  for (const [y, margin] of [
+    [box.min.y, SHADOW], // au sol
+    [box.max.y, 0],
+  ])
+    for (const x of [box.min.x - margin, box.max.x + margin])
+      for (const z of [box.min.z - margin, box.max.z + margin]) {
         const p = new Vector3(x, y, z).project(camera) // de -1 à 1, y vers le haut
         seen.expandByPoint(new Vector2(((p.x + 1) / 2) * camera.aspect, (1 - p.y) / 2))
       }
-  seen.expandByScalar(MARGIN)
-  seen.max.y += SHADOW
   const { x: width, y: height } = seen.getSize(new Vector2())
   camera.setViewOffset(camera.aspect, 1, seen.min.x, seen.min.y, width, height)
   return width / height
