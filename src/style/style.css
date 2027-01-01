@@ -109,6 +109,9 @@
   --breakpoint-2xl: 96rem;
 }
 
+/* Téléphone à l'horizontale : les boutons de la 3D passent à côté du clavier */
+@custom-variant short (@media (width < 62rem) and (height < 30rem));
+
 @layer base {
   html,
   body,
@@ -122,22 +125,16 @@
   }
 
   /* Configurateur mobile : aperçu 3D collé en haut et prix collé en bas.
-     --retrait : partie vide au-dessus du clavier, qui passe sous l'en-tête quand on défile.
-     Un simple décalage du point d'accroche : la 3D n'est ni redimensionnée ni recalculée. */
+     La hauteur de l'aperçu suit la largeur de l'écran : pas de vide au-dessus du clavier. */
   @media (width < 62rem) {
     html:has(#apercu-3d) {
-      --apercu: max(34svh, 9.5rem);
-      --retrait: 0px;
-      scroll-padding-top: calc(5rem + var(--apercu) - var(--retrait));
+      --apercu: max(min(34svh, 60vw), 7.5rem);
+      scroll-padding-top: calc(5rem + var(--apercu));
       scroll-padding-bottom: 6rem;
     }
 
-    html:has(#apercu-3d canvas) {
-      --retrait: calc(var(--apercu) * 0.26);
-    }
-
     #apercu-3d {
-      top: calc(4rem - var(--retrait));
+      top: 4rem;
       height: var(--apercu);
     }
   }

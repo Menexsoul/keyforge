@@ -10,7 +10,6 @@ import { hasWebGL } from '../lib/webgl'
  * Page du configurateur, chargée à la demande (React.lazy) :
  * three.js n'est téléchargé que si le visiteur ouvre cette page.
  * Mobile : aperçu 3D collé en haut, options qui défilent dessous, prix collé en bas.
- * Au défilement, le vide au-dessus du clavier glisse sous l'en-tête : plus de place pour les options (style.css).
  * Desktop : aperçu sur 2 colonnes, panneau à droite avec son propre défilement.
  * La hauteur retire l'en-tête (4rem) et son trait (1px) : sinon la page défile aussi, d'un pixel.
  */
@@ -23,7 +22,7 @@ export default function Configurator() {
       <section
         id="apercu-3d"
         aria-label="Aperçu 3D du clavier"
-        className="sticky z-10 rounded-lg bg-bg lg:static lg:min-h-0"
+        className="sticky z-10 rounded-b-lg bg-bg lg:static lg:min-h-0"
       >
         {canUse3D ? (
           <ErrorBoundary fallback={<FlatPreview />}>

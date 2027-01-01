@@ -91,7 +91,7 @@ scripts/              création d’un fichier HTML par page, avec ses balises d
 
 ## Limites connues
 
-- **Téléphone à l'horizontale** : dans le configurateur, l'aperçu 3D et le prix prennent presque toute la hauteur. En 640 × 360, il reste environ 13 % de l'écran pour les options à l'arrivée. Mieux vaut tenir le téléphone à la verticale.
+- **Téléphone à l'horizontale** : dans le configurateur, l'aperçu 3D et le prix prennent presque toute la hauteur. En 640 × 360, il reste environ 15 % de l'écran pour les options à l'arrivée. Mieux vaut tenir le téléphone à la verticale.
 
 ## Déploiement
 
