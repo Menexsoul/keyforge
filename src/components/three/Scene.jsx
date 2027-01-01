@@ -99,7 +99,7 @@ export default function Scene({ captureRef }) {
   return (
     <div className="relative h-full">
       <Canvas
-        className="mask-x-from-95%" // l'ombre s'estompe sur les côtés au lieu d'être coupée net
+        style={{ width: 'calc(100% + 2rem)', marginInline: '-1rem' }} // jusqu'aux bords de la page : rien ne semble coupé
         shadows="percentage"
         flat // pas de correction de tons : les couleurs restent celles des pastilles
         frameloop="demand" // une image n'est calculée que si quelque chose change
