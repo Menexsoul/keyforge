@@ -101,7 +101,7 @@ export default function Keyboard() {
   }, [caps, legends, colors, invalidate])
 
   return (
-    <group rotation={[TILT, 0, 0]}>
+    <group name="clavier" rotation={[TILT, 0, 0]}>
       {/* Boîtier */}
       <mesh geometry={frame} castShadow receiveShadow>
         <meshPhysicalMaterial
