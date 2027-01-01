@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
-import { btnPrimary } from '../../lib/ui'
+import { btnPrimary, btnSecondary } from '../../lib/ui'
 import { useTheme } from '../../store/useTheme'
 
 const NAV = [
@@ -14,7 +14,9 @@ const navClass = ({ isActive }) =>
   `rounded-sm px-1 py-2 transition-colors duration-150 ${
     isActive ? 'text-ink underline decoration-molten decoration-2 underline-offset-8' : 'text-ink-muted hover:text-ink'
   }`
-const navButtonClass = ({ isActive }) => `${btnPrimary} ${isActive ? 'underline decoration-2 underline-offset-4' : ''}`
+// « Configurer » : orange partout, discret une fois dans le configurateur, où le bouton orange est « Terminer ».
+const navButtonClass = ({ isActive }) =>
+  isActive ? `${btnSecondary} underline decoration-molten decoration-2 underline-offset-4` : btnPrimary
 
 function Logo() {
   return (
