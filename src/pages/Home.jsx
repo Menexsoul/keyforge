@@ -16,8 +16,9 @@ function Hero() {
         <h1 className="max-w-[13em] font-display text-[2.625rem] leading-[1.08] font-bold tracking-tight text-balance lg:text-7xl lg:leading-[1.05]">
           Montez votre clavier, du boîtier aux keycaps
         </h1>
-        <p className="mt-4 max-w-lg text-lg text-ink-muted lg:mt-6">
-          Keycaps, switchs, format, boîtier : vous choisissez chaque pièce, vous la voyez en 3D et son prix s’ajoute.
+        <p className="mt-4 max-w-lg text-lg text-ink-muted lg:mt-6 lg:max-w-2xl">
+          Choisissez les keycaps (les touches), les switchs (le mécanisme sous chaque touche), le format et le boîtier :
+          tout se voit en 3D, et le prix suit.
         </p>
         <div className="mt-6 flex flex-wrap gap-3 lg:mt-8">
           <Link to="/configurateur" className={btnPrimary}>
