@@ -53,8 +53,8 @@ function OptionCards({ name, legend, labelledBy, options, value, onChange, colum
 
 /**
  * Nuancier : boutons radio natifs ; la couleur choisie est aussi écrite en toutes lettres.
- * Ordinateur : 9 pastilles par ligne. Mobile et tablette : 5 par ligne (6 pour les 6 couleurs du boîtier),
- * hautes de 44 px pour le doigt.
+ * Ordinateur : 9 pastilles par ligne. Mobile et tablette : carrés de 44 px pour le doigt, 5 par ligne
+ * (6 pour les 6 couleurs du boîtier, 3 sur un écran de moins de 360 px).
  */
 function Swatches({ name, legend, options, value, onChange }) {
   const selected = options.find((o) => o.hex === value)
@@ -64,7 +64,7 @@ function Swatches({ name, legend, options, value, onChange }) {
         {legend} <span className="text-ink">· {selected?.name ?? 'Personnalisée'}</span>
       </legend>
       <div
-        className={`grid max-w-88 gap-2 lg:grid-cols-9 lg:gap-1.5 ${options.length === 6 ? 'grid-cols-6' : 'grid-cols-5'}`}
+        className={`grid max-w-88 gap-2 lg:grid-cols-9 lg:gap-1.5 ${options.length === 6 ? 'grid-cols-[repeat(3,44px)] min-[360px]:grid-cols-[repeat(6,44px)] max-lg:gap-1.5' : 'grid-cols-[repeat(5,44px)]'}`}
       >
         {options.map((o) => (
           <label key={o.hex} title={o.name} className="relative cursor-pointer">
@@ -78,7 +78,7 @@ function Swatches({ name, legend, options, value, onChange }) {
             />
             <span
               aria-hidden="true"
-              className="block h-11 rounded-sm border lg:aspect-square lg:h-auto border-line-strong transition-shadow duration-150 hover:ring-1 hover:ring-ink-muted peer-checked:ring-2 peer-checked:ring-molten peer-checked:ring-offset-2 peer-checked:ring-offset-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-molten"
+              className="block h-[44px] rounded-sm border lg:aspect-square lg:h-auto border-line-strong transition-shadow duration-150 hover:ring-1 hover:ring-ink-muted peer-checked:ring-2 peer-checked:ring-molten peer-checked:ring-offset-2 peer-checked:ring-offset-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-molten"
               style={{ backgroundColor: o.hex }}
             />
             <span className="sr-only">{o.name}</span>
