@@ -71,7 +71,7 @@
       "travel": 4.0,
       "pricePerKey": 0.4,
       "color": "#b07a3c",
-      "description": "Une bosse légère à mi-course : vous sentez la frappe sans l’entendre."
+      "description": "Une bosse légère à mi-course\u00a0: vous sentez la frappe sans l’entendre."
     },
     {
       "id": "spark",

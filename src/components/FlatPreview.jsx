@@ -20,8 +20,8 @@ export default function FlatPreview() {
       />
       <div className="flex items-center gap-2">
         <p role="status" className="max-w-md text-sm text-ink-muted">
-          Votre navigateur ne peut pas afficher la 3D. Voici votre clavier vu de dessus : toutes les options restent
-          disponibles.
+          Votre navigateur ne peut pas afficher la 3D. Voici votre clavier vu de dessus&nbsp;: toutes les options
+          restent disponibles.
         </p>
         <SoundToggle />
       </div>

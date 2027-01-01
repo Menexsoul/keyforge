@@ -13,8 +13,8 @@ export default function Keyboards() {
       <p className="label text-molten">Modèles</p>
       <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">Nos claviers</h1>
       <p className="mt-4 max-w-xl text-lg text-ink-muted">
-        Six modèles composés par l’atelier. Choisissez-en un comme point de départ : chaque détail reste modifiable dans
-        le configurateur.
+        Six modèles composés par l’atelier. Choisissez-en un comme point de départ&nbsp;: chaque détail reste modifiable
+        dans le configurateur.
       </p>
 
       <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -26,7 +26,7 @@ export default function Keyboards() {
       </ul>
 
       <div className="mt-16 rounded-lg border border-line bg-surface p-8 text-center">
-        <h2 className="font-display text-2xl font-semibold">Aucun ne vous ressemble ?</h2>
+        <h2 className="font-display text-2xl font-semibold">Aucun ne vous ressemble&nbsp;?</h2>
         <p className="mt-2 text-ink-muted">Partez d’une page blanche et composez le vôtre.</p>
         <Link to="/configurateur" onClick={reset} className={`${btnPrimary} mt-6`}>
           Configurer de zéro

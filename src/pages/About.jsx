@@ -5,7 +5,7 @@ import { usePageMeta } from '../lib/usePageMeta'
 const VALUES = [
   {
     title: 'Voir avant de choisir',
-    text: 'Chaque option s’affiche aussitôt en 3D : matière, couleur, format. Pas de surprise à la livraison.',
+    text: 'Chaque option s’affiche aussitôt en 3D\u00a0: matière, couleur, format. Pas de surprise à la livraison.',
   },
   {
     title: 'Un prix transparent',
@@ -34,8 +34,8 @@ export default function About() {
         Un atelier de claviers, en ligne.
       </h1>
       <p className="mt-6 text-lg text-ink-muted">
-        Un clavier mécanique se choisit comme un outil : à la main. KeyForge vous laisse composer le vôtre pièce par
-        pièce et le voir prendre forme sous vos yeux, sans avoir à imaginer le résultat sur une fiche technique.
+        Un clavier mécanique se choisit comme un outil&nbsp;: à la main. KeyForge vous laisse composer le vôtre pièce
+        par pièce et le voir prendre forme sous vos yeux, sans avoir à imaginer le résultat sur une fiche technique.
       </p>
 
       <section className="mt-16">
@@ -54,7 +54,7 @@ export default function About() {
         <h2 className="font-display text-2xl font-semibold">Le projet</h2>
         <p className="mt-4 text-ink-muted">
           KeyForge est un projet fictif de site vitrine, en front-end uniquement, sans serveur. La marque, les produits
-          et les prix sont fictifs ; aucune commande n’est réellement passée.
+          et les prix sont fictifs&nbsp;; aucune commande n’est réellement passée.
         </p>
         <dl className="mt-8 divide-y divide-line rounded-lg border border-line">
           {STACK.map(([tech, role]) => (

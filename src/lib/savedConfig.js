@@ -56,5 +56,5 @@ export function saveConfig(config) {
 /** Phrase du récapitulatif, selon le résultat de saveConfig. */
 export const saveMessage = (saved) =>
   saved
-    ? 'Ce clavier est enregistré dans ce navigateur : vous le retrouverez à votre prochaine visite.'
-    : 'Ce clavier n’a pas pu être enregistré dans ce navigateur : il sera perdu si vous fermez ou rechargez la page.'
+    ? 'Ce clavier est enregistré dans ce navigateur\u00a0: vous le retrouverez à votre prochaine visite.'
+    : 'Ce clavier n’a pas pu être enregistré dans ce navigateur\u00a0: il sera perdu si vous fermez ou rechargez la page.'

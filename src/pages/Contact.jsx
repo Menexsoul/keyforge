@@ -81,13 +81,13 @@ export default function Contact() {
     <div className="mx-auto grid max-w-5xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-[2fr_3fr]">
       <div>
         <p className="label text-molten">Contact</p>
-        <h1 className="mt-3 font-display text-4xl font-bold tracking-tight">Une question ?</h1>
+        <h1 className="mt-3 font-display text-4xl font-bold tracking-tight">Une question&nbsp;?</h1>
         <p className="mt-4 text-ink-muted">
-          Un doute entre deux switchs, une couleur introuvable ? C’est ici que vous écririez à l’atelier.
+          Un doute entre deux switchs, une couleur introuvable&nbsp;? C’est ici que vous écririez à l’atelier.
         </p>
         <p className="mt-6 rounded-md border border-line bg-surface p-4 text-sm text-ink-muted">
-          KeyForge est une marque fictive : le formulaire est vérifié dans votre navigateur, mais aucun message n’est
-          envoyé ni enregistré.
+          KeyForge est une marque fictive&nbsp;: le formulaire est vérifié dans votre navigateur, mais aucun message
+          n’est envoyé ni enregistré.
         </p>
       </div>
 
