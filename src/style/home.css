@@ -261,6 +261,23 @@
   }
 }
 
+/* Mobile : le panneau du clavier s'arrête au-dessus de la dernière étape, au lieu de passer sur le total et le bouton.
+   La marge basse libère le panneau plus tôt ; la marge négative de la liste annule l'espace ajouté. */
+@media (width < 62rem) and (prefers-reduced-motion: no-preference) {
+  .exploded {
+    --fin: 27rem;
+  }
+  .exploded .exploded-scene {
+    margin-bottom: var(--fin);
+  }
+  .exploded .exploded-steps {
+    margin-top: calc(-1 * var(--fin));
+  }
+  .exploded .exploded-steps > li:last-child {
+    min-height: var(--fin);
+  }
+}
+
 /* Version sans animation : clavier démonté d'emblée, toutes les couches nommées, rien ne bouge */
 @media (prefers-reduced-motion: reduce) {
   .exploded-scene {
